@@ -6,16 +6,20 @@ index.html
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>二十歳を祝う会 フォトフレーム｜中島村生涯学習センター輝ら里</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Yuji+Syuku&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
-      --mincho-font: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
-      --bg: #111318;
-      --panel: rgba(16, 19, 28, 0.92);
-      --line: rgba(255, 255, 255, 0.16);
+      --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      --mincho-font: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --brush-font: "Yuji Syuku", "HG正楷書体-PRO", "HGS行書体", "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --bg: #0c0e13;
+      --panel: rgba(14, 17, 24, 0.92);
+      --line: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
-      --accent: #e11d48;
-      --gold: #facc15;
+      --accent: #be123c;
+      --gold: #e5c158;
     }
 
     * {
@@ -42,7 +46,7 @@ index.html
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      background: #0b0d12;
+      background: #090b10;
       overflow: hidden;
     }
 
@@ -56,7 +60,7 @@ index.html
       padding: 8px 10px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       flex-wrap: wrap;
     }
 
@@ -69,10 +73,10 @@ index.html
 
     .btn {
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
@@ -82,7 +86,7 @@ index.html
 
     .btn.active {
       background: var(--accent);
-      border-color: #fda4af;
+      border-color: rgba(253, 164, 175, 0.7);
       color: #fff;
     }
 
@@ -108,8 +112,8 @@ index.html
       aspect-ratio: 9 / 16;
       border-radius: 18px;
       overflow: hidden;
-      background: #1e2430;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      background: #181c24;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
       touch-action: pan-y;
     }
 
@@ -127,10 +131,9 @@ index.html
 
     .demo-bg {
       background:
-        radial-gradient(circle at 25% 20%, rgba(251, 113, 133, 0.38), transparent 46%),
-        radial-gradient(circle at 80% 25%, rgba(250, 204, 21, 0.32), transparent 46%),
-        radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.25), transparent 50%),
-        linear-gradient(160deg, #27272a 0%, #18181b 60%, #09090b 100%);
+        radial-gradient(circle at 22% 18%, rgba(225, 29, 72, 0.25), transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(229, 193, 88, 0.22), transparent 45%),
+        linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,17 +156,17 @@ index.html
       display: block;
     }
 
-    /* 第5タイプ: AR立て看板（右側） */
+    /* 第5タイプ: 毛筆AR立て看板（右側） */
     .ar-signboard {
       position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%) perspective(700px) rotateY(-16deg) rotateZ(1.5deg);
+      right: 12px;
+      top: 47%;
+      transform: translateY(-50%) perspective(820px) rotateY(-18deg) rotateZ(1deg);
       transform-origin: right center;
-      width: 112px;
+      width: 132px;
       z-index: 14;
       pointer-events: none;
-      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.62));
       display: none;
     }
     .theme-signboard .ar-signboard {
@@ -172,90 +175,89 @@ index.html
 
     .sign-board-body {
       position: relative;
-      background: linear-gradient(180deg, #fffdf7 0%, #f6efe0 100%);
-      border: 6px solid #6b3e26;
-      outline: 2px solid #d4af37;
-      border-radius: 6px;
-      padding: 12px 8px 14px;
-      box-shadow: inset 0 0 0 2px rgba(107, 62, 38, 0.25);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 246, 0.98) 0%, rgba(244, 236, 218, 0.98) 100%);
+      border: 7px solid #4a2917;
+      box-shadow:
+        inset 0 0 0 2px #c9a23f,
+        inset 0 0 18px rgba(74, 41, 23, 0.14);
+      border-radius: 5px;
+      padding: 16px 10px 18px;
     }
 
     .sign-board-body::before {
       content: "";
       position: absolute;
-      top: -10px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%);
-      width: 26px;
-      height: 10px;
+      width: 34px;
+      height: 12px;
       border-radius: 6px 6px 0 0;
-      background: #8b5a2b;
+      background: linear-gradient(90deg, #3b2011, #6e4126, #3b2011);
     }
 
     .sign-columns {
       display: flex;
       flex-direction: row-reverse;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: stretch;
       gap: 6px;
       writing-mode: vertical-rl;
       text-orientation: upright;
-      font-family: var(--mincho-font);
-      color: #1f1a17;
-      min-height: 240px;
+      font-family: var(--brush-font);
+      min-height: 295px;
     }
 
     .sign-col-main {
-      font-size: 13px;
-      font-weight: 800;
-      color: #9f1239;
-      letter-spacing: 0.08em;
+      font-size: 19px;
+      font-weight: 400;
+      color: #881337;
+      letter-spacing: 0.16em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
       white-space: nowrap;
     }
 
     .sign-col-date {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1f2937;
-      letter-spacing: 0.06em;
+      font-size: 14px;
+      font-weight: 400;
+      color: #181412;
+      letter-spacing: 0.14em;
+      padding-top: 12px;
       white-space: nowrap;
     }
 
     .sign-col-venue {
-      font-size: 10px;
-      font-weight: 700;
-      color: #374151;
-      letter-spacing: 0.04em;
+      font-size: 12px;
+      font-weight: 400;
+      color: #292524;
+      letter-spacing: 0.08em;
+      padding-top: 26px;
       white-space: nowrap;
     }
 
     .sign-legs {
       position: relative;
       width: 100%;
-      height: 24px;
+      height: 28px;
     }
     .sign-leg {
       position: absolute;
       top: -2px;
-      width: 8px;
-      height: 24px;
-      background: linear-gradient(90deg, #522d19, #8b5a2b);
+      width: 9px;
+      height: 28px;
+      background: linear-gradient(90deg, #381e10, #6d4025);
       border-radius: 0 0 3px 3px;
     }
-    .sign-leg.left {
-      left: 16px;
-      transform: skewX(-14deg);
-    }
-    .sign-leg.right {
-      right: 16px;
-      transform: skewX(14deg);
-    }
+    .sign-leg.left { left: 18px; transform: skewX(-15deg); }
+    .sign-leg.right { right: 18px; transform: skewX(15deg); }
     .sign-shadow {
-      width: 98px;
-      height: 10px;
+      width: 112px;
+      height: 11px;
       margin: -4px auto 0;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      filter: blur(3px);
+      background: rgba(0, 0, 0, 0.5);
+      filter: blur(4px);
     }
 
     .frame-ui {
@@ -280,51 +282,50 @@ index.html
       flex: 1;
       min-width: 0;
       padding: 9px 12px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1.5px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      border-radius: 12px;
+      background: rgba(12, 16, 26, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 193, 88, 0.65);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
     .caption-title {
       font-size: 11px;
-      font-weight: 800;
-      color: #fda4af;
-      letter-spacing: 0.04em;
-      margin-bottom: 1px;
+      font-weight: 700;
+      color: #f9a8d4;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
     }
 
     .caption-date {
+      font-family: var(--mincho-font);
       font-size: 14px;
       font-weight: 800;
-      color: #fde047;
+      color: #fde68a;
       font-feature-settings: "palt";
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
     }
 
     .caption-venue {
       margin-top: 2px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: #f8fafc;
       font-feature-settings: "palt";
     }
 
     .nakajizo-slot {
-      width: 92px;
-      height: 110px;
+      width: 88px;
+      height: 106px;
       flex: 0 0 auto;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
     }
 
-    .nakajizo-slot.hidden {
-      display: none;
-    }
+    .nakajizo-slot.hidden { display: none; }
 
     .nakajizo-slot img {
       max-width: 100%;
@@ -335,10 +336,10 @@ index.html
     }
 
     .theme-tsubaki .caption-box {
-      background: rgba(69, 10, 25, 0.84);
-      border: 1.5px solid #fde047;
+      background: linear-gradient(135deg, rgba(76, 5, 25, 0.88), rgba(40, 6, 18, 0.88));
+      border-color: #e5c158;
     }
-    .theme-tsubaki .caption-title { color: #fbcfe8; }
+    .theme-tsubaki .caption-title { color: #fde68a; }
 
     .theme-cheki .frame-footer {
       bottom: 8px;
@@ -352,33 +353,34 @@ index.html
       box-shadow: none;
       padding: 2px 2px 6px;
     }
-    .theme-cheki .caption-title { color: #be185d; }
+    .theme-cheki .caption-title { color: #9f1239; }
     .theme-cheki .caption-date { color: #18181b; }
     .theme-cheki .caption-venue { color: #3f3f46; }
     .theme-cheki .nakajizo-slot {
-      width: 80px;
-      height: 96px;
+      width: 78px;
+      height: 94px;
       margin-bottom: 4px;
     }
 
     .theme-pop .caption-box {
-      background: rgba(17, 24, 39, 0.88);
-      border: 2.5px solid #f472b6;
-      box-shadow: 3px 3px 0 #facc15;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1.5px solid rgba(244, 114, 182, 0.85);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.25);
     }
-    .theme-pop .caption-title { color: #38bdf8; }
+    .theme-pop .caption-title { color: #7dd3fc; }
 
     .theme-party .caption-box {
-      background: linear-gradient(135deg, rgba(131, 24, 67, 0.86), rgba(30, 27, 75, 0.88));
-      border: 2px solid #fde047;
+      background: linear-gradient(135deg, rgba(60, 12, 42, 0.86), rgba(24, 20, 56, 0.88));
+      border: 1.5px solid rgba(229, 193, 88, 0.8);
     }
     .theme-party .caption-title { color: #fde68a; }
 
     .theme-signboard .caption-box {
-      background: rgba(55, 34, 20, 0.82);
-      border: 1.5px solid #d4af37;
+      background: rgba(24, 18, 14, 0.72);
+      border: 1px solid rgba(201, 162, 63, 0.55);
+      padding: 7px 10px;
     }
-    .theme-signboard .caption-title { color: #fde68a; }
+    .theme-signboard .caption-title { color: #e5c158; }
 
     .countdown {
       position: absolute;
@@ -427,7 +429,7 @@ index.html
       padding: 7px 2px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       color: #e2e8f0;
       font-size: 10px;
       font-weight: 700;
@@ -438,8 +440,8 @@ index.html
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #e11d48, #f43f5e);
-      border-color: #fde047;
+      background: linear-gradient(135deg, #9f1239, #be123c);
+      border-color: #e5c158;
       color: #fff;
     }
 
@@ -454,24 +456,17 @@ index.html
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      border: 4px solid #fff;
-      background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 3.5px solid #fff;
+      background: linear-gradient(135deg, #be123c, #881337);
       color: #fff;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+      box-shadow: 0 6px 20px rgba(190, 18, 60, 0.45);
     }
 
-    .sub-actions {
-      display: flex;
-      gap: 6px;
-      justify-content: flex-start;
-    }
-
-    .sub-actions.right {
-      justify-content: flex-end;
-    }
+    .sub-actions { display: flex; gap: 6px; justify-content: flex-start; }
+    .sub-actions.right { justify-content: flex-end; }
 
     .modal {
       position: fixed;
@@ -481,7 +476,7 @@ index.html
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.85);
     }
     .modal.show { display: flex; }
 
@@ -490,7 +485,7 @@ index.html
       max-width: 420px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: #181c26;
+      background: #161a24;
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 14px;
@@ -499,34 +494,20 @@ index.html
       gap: 10px;
     }
 
-    .modal-card img {
-      width: 100%;
-      border-radius: 12px;
-      display: block;
-    }
+    .modal-card img { width: 100%; border-radius: 12px; display: block; }
 
     .save-guide {
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.48);
+      background: rgba(229, 193, 88, 0.14);
+      border: 1px solid rgba(229, 193, 88, 0.45);
       font-size: 12px;
       line-height: 1.55;
-      color: #fef9c3;
+      color: #fef3c7;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .modal-actions .btn {
-      flex: 1;
-      padding: 10px 12px;
-      font-size: 13px;
-      text-align: center;
-    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; text-align: center; }
 
     .toast {
       position: fixed;
@@ -569,117 +550,91 @@ index.html
           カメラ未起動プレビュー<br />（HTTPSのスマホブラウザでカメラが起動します）
         </div>
 
-        <!-- テーマ1: 和モダン椿 -->
+        <!-- 1. 和モダン（金箔×椿・洗練版） -->
         <svg id="svg-tsubaki" class="deco-svg active" viewBox="0 0 1080 1920" preserveAspectRatio="none">
-          <rect x="28" y="28" width="1024" height="1864" rx="34" fill="none" stroke="#facc15" stroke-width="10"/>
-          <rect x="46" y="46" width="988" height="1828" rx="24" fill="none" stroke="#fda4af" stroke-width="4" stroke-dasharray="18 10"/>
-          <path d="M28 150 L28 62 Q28 28 62 28 L150 28 L120 58 L58 58 L58 120 Z" fill="#facc15"/>
-          <path d="M1052 150 L1052 62 Q1052 28 1018 28 L930 28 L960 58 L1022 58 L1022 120 Z" fill="#facc15"/>
-          <path d="M28 1770 L28 1858 Q28 1892 62 1892 L150 1892 L120 1862 L58 1862 L58 1800 Z" fill="#facc15"/>
-          <path d="M1052 1770 L1052 1858 Q1052 1892 1018 1892 L930 1892 L960 1862 L1022 1862 L1022 1800 Z" fill="#facc15"/>
-          <g transform="translate(540, 128)">
-            <rect x="-320" y="-48" width="640" height="96" rx="48" fill="#881337" stroke="#fde047" stroke-width="6"/>
-            <text x="0" y="14" text-anchor="middle" fill="#fff1f2" font-size="44" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">祝・二十歳を祝う会</text>
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff3b0"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#fef08a"/>
+            </linearGradient>
+          </defs>
+          <rect x="34" y="34" width="1012" height="1852" rx="28" fill="none" stroke="url(#goldGrad)" stroke-width="6"/>
+          <rect x="50" y="50" width="980" height="1820" rx="20" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="2"/>
+          <path d="M34 125 L34 62 Q34 34 62 34 L125 34" fill="none" stroke="#ffe58f" stroke-width="14" stroke-linecap="round"/>
+          <path d="M1046 125 L1046 62 Q1046 34 1018 34 L955 34" fill="none" stroke="#ffe58f" stroke-width="14" stroke-linecap="round"/>
+          <path d="M34 1795 L34 1858 Q34 1886 62 1886 L125 1886" fill="none" stroke="#ffe58f" stroke-width="14" stroke-linecap="round"/>
+          <path d="M1046 1795 L1046 1858 Q1046 1886 1018 1886 L955 1886" fill="none" stroke="#ffe58f" stroke-width="14" stroke-linecap="round"/>
+          <g transform="translate(540, 124)">
+            <rect x="-270" y="-42" width="540" height="84" rx="42" fill="rgba(76,5,25,0.88)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+            <text x="0" y="13" text-anchor="middle" fill="#fef3c7" font-size="38" font-weight="800" letter-spacing="6" font-family="Shippori Mincho, Hiragino Mincho ProN, serif">祝・二十歳を祝う会</text>
           </g>
-          <g transform="translate(115, 165)">
-            <ellipse cx="0" cy="-42" rx="28" ry="38" fill="#e11d48"/>
-            <ellipse cx="40" cy="-12" rx="28" ry="38" transform="rotate(72 40 -12)" fill="#be123c"/>
-            <ellipse cx="24" cy="36" rx="28" ry="38" transform="rotate(144 24 36)" fill="#e11d48"/>
-            <ellipse cx="-24" cy="36" rx="28" ry="38" transform="rotate(216 -24 36)" fill="#be123c"/>
-            <ellipse cx="-40" cy="-12" rx="28" ry="38" transform="rotate(288 -40 -12)" fill="#f43f5e"/>
-            <circle cx="0" cy="0" r="18" fill="#fde047"/>
+          <g transform="translate(120, 152) scale(0.82)">
+            <circle cx="0" cy="-34" r="30" fill="#be123c" opacity="0.95"/>
+            <circle cx="32" cy="-10" r="30" fill="#9f1239" opacity="0.95"/>
+            <circle cx="20" cy="28" r="30" fill="#be123c" opacity="0.95"/>
+            <circle cx="-20" cy="28" r="30" fill="#9f1239" opacity="0.95"/>
+            <circle cx="-32" cy="-10" r="30" fill="#e11d48" opacity="0.95"/>
+            <circle cx="0" cy="0" r="14" fill="#fde047"/>
           </g>
-          <g transform="translate(970, 260) scale(0.75)">
-            <ellipse cx="0" cy="-42" rx="28" ry="38" fill="#fb7185"/>
-            <ellipse cx="40" cy="-12" rx="28" ry="38" transform="rotate(72 40 -12)" fill="#e11d48"/>
-            <ellipse cx="24" cy="36" rx="28" ry="38" transform="rotate(144 24 36)" fill="#fb7185"/>
-            <ellipse cx="-24" cy="36" rx="28" ry="38" transform="rotate(216 -24 36)" fill="#e11d48"/>
-            <ellipse cx="-40" cy="-12" rx="28" ry="38" transform="rotate(288 -40 -12)" fill="#be123c"/>
-            <circle cx="0" cy="0" r="18" fill="#fde047"/>
-          </g>
-          <circle cx="190" cy="95" r="8" fill="#fde047" opacity="0.9"/>
-          <circle cx="910" cy="110" r="10" fill="#fde047" opacity="0.85"/>
-          <circle cx="85" cy="420" r="7" fill="#fde047" opacity="0.8"/>
-          <circle cx="995" cy="520" r="9" fill="#fde047" opacity="0.8"/>
-          <circle cx="120" cy="1380" r="10" fill="#fde047" opacity="0.85"/>
-          <circle cx="950" cy="1280" r="8" fill="#fde047" opacity="0.8"/>
+          <circle cx="950" cy="155" r="5" fill="#fde047" opacity="0.75"/>
+          <circle cx="972" cy="182" r="3" fill="#fff3b0" opacity="0.8"/>
+          <circle cx="88" cy="1420" r="5" fill="#fde047" opacity="0.65"/>
         </svg>
 
-        <!-- テーマ2: チェキ風 -->
+        <!-- 2. チェキ風（上質余白） -->
         <svg id="svg-cheki" class="deco-svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
-          <path d="M0 0 H1080 V1920 H0 Z M46 46 V1650 H1034 V46 Z" fill="#fffdf9" fill-rule="evenodd"/>
-          <rect x="46" y="46" width="988" height="1604" fill="none" stroke="#e4e4e7" stroke-width="4"/>
-          <rect x="370" y="10" width="340" height="58" rx="4" transform="rotate(-2 540 39)" fill="#fda4af" opacity="0.88"/>
-          <text x="540" y="52" text-anchor="middle" transform="rotate(-2 540 39)" fill="#881337" font-size="34" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">HAPPY 20th!</text>
-          <g transform="translate(105, 115) rotate(-10)">
-            <circle cx="0" cy="0" r="52" fill="#facc15" opacity="0.95"/>
-            <text x="0" y="12" text-anchor="middle" fill="#18181b" font-size="34" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">20歳</text>
-          </g>
-          <path d="M975 95 L987 125 L1017 137 L987 149 L975 179 L963 149 L933 137 L963 125 Z" fill="#f43f5e"/>
-          <path d="M110 1560 L118 1580 L138 1588 L118 1596 L110 1616 L102 1596 L82 1588 L102 1580 Z" fill="#facc15"/>
+          <path d="M0 0 H1080 V1920 H0 Z M44 44 V1658 H1036 V44 Z" fill="#faf8f5" fill-rule="evenodd"/>
+          <rect x="44" y="44" width="992" height="1614" fill="none" stroke="rgba(24,24,27,0.12)" stroke-width="2"/>
+          <rect x="405" y="12" width="270" height="44" rx="2" transform="rotate(-1.5 540 34)" fill="rgba(244,114,182,0.52)"/>
+          <text x="540" y="43" text-anchor="middle" transform="rotate(-1.5 540 34)" fill="#881337" font-size="22" font-weight="800" letter-spacing="4" font-family="Shippori Mincho, serif">TWENTIETH</text>
         </svg>
 
-        <!-- テーマ3: ポップ＆はじけ -->
+        <!-- 3. ポップ（洗練コンフェッティ） -->
         <svg id="svg-pop" class="deco-svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
-          <rect x="24" y="24" width="1032" height="1872" rx="34" fill="none" stroke="#fde047" stroke-width="14" stroke-dasharray="32 16"/>
-          <rect x="44" y="44" width="992" height="1832" rx="24" fill="none" stroke="#ec4899" stroke-width="8"/>
-          <g transform="translate(300, 145) rotate(-7)">
-            <rect x="-220" y="-62" width="440" height="124" rx="28" fill="#facc15" stroke="#111827" stroke-width="10"/>
-            <text x="0" y="18" text-anchor="middle" fill="#e11d48" font-size="56" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">HAPPY 20th!!</text>
+          <rect x="30" y="30" width="1020" height="1860" rx="34" fill="none" stroke="rgba(253,224,71,0.85)" stroke-width="6" stroke-dasharray="22 14"/>
+          <rect x="46" y="46" width="988" height="1828" rx="24" fill="none" stroke="rgba(244,114,182,0.75)" stroke-width="3"/>
+          <g transform="translate(275, 132) rotate(-4)">
+            <rect x="-195" y="-44" width="390" height="88" rx="44" fill="#fde047" stroke="#0f172a" stroke-width="5"/>
+            <text x="0" y="14" text-anchor="middle" fill="#be123c" font-size="42" font-weight="900" letter-spacing="2">HAPPY 20th</text>
           </g>
-          <g transform="translate(830, 165) rotate(8)">
-            <ellipse cx="0" cy="0" rx="165" ry="62" fill="#38bdf8" stroke="#ffffff" stroke-width="8"/>
-            <text x="0" y="14" text-anchor="middle" fill="#0f172a" font-size="40" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">祝★ハタチ！</text>
+          <g transform="translate(835, 146) rotate(5)">
+            <rect x="-135" y="-34" width="270" height="68" rx="34" fill="#38bdf8" stroke="#ffffff" stroke-width="4"/>
+            <text x="0" y="11" text-anchor="middle" fill="#0f172a" font-size="30" font-weight="900">祝・ハタチ</text>
           </g>
-          <rect x="90" y="280" width="38" height="18" rx="4" transform="rotate(28 90 280)" fill="#f472b6"/>
-          <rect x="170" y="260" width="32" height="16" rx="4" transform="rotate(-35 170 260)" fill="#38bdf8"/>
-          <rect x="950" y="290" width="42" height="18" rx="4" transform="rotate(-22 950 290)" fill="#facc15"/>
-          <rect x="860" y="280" width="30" height="15" rx="4" transform="rotate(42 860 280)" fill="#4ade80"/>
-          <rect x="75" y="640" width="36" height="16" rx="4" transform="rotate(-55 75 640)" fill="#facc15"/>
-          <rect x="980" y="700" width="38" height="18" rx="4" transform="rotate(38 980 700)" fill="#f472b6"/>
-          <rect x="80" y="1120" width="38" height="18" rx="4" transform="rotate(18 80 1120)" fill="#4ade80"/>
-          <rect x="970" y="1180" width="36" height="16" rx="4" transform="rotate(-40 970 1180)" fill="#38bdf8"/>
-          <rect x="110" y="1480" width="40" height="18" rx="4" transform="rotate(-24 110 1480)" fill="#facc15"/>
-          <rect x="940" y="1440" width="36" height="18" rx="4" transform="rotate(52 940 1440)" fill="#ec4899"/>
-          <path d="M970 430 L982 462 L1014 474 L982 486 L970 518 L958 486 L926 474 L958 462 Z" fill="#fde047"/>
-          <path d="M105 460 L115 486 L141 496 L115 506 L105 532 L95 506 L69 496 L95 486 Z" fill="#f472b6"/>
+          <rect x="92" y="310" width="26" height="10" rx="5" transform="rotate(26 92 310)" fill="#f472b6" opacity="0.9"/>
+          <rect x="965" y="340" width="28" height="10" rx="5" transform="rotate(-24 965 340)" fill="#fde047" opacity="0.9"/>
+          <rect x="86" y="1240" width="24" height="10" rx="5" transform="rotate(-32 86 1240)" fill="#38bdf8" opacity="0.85"/>
+          <rect x="970" y="1280" width="26" height="10" rx="5" transform="rotate(30 970 1280)" fill="#f472b6" opacity="0.85"/>
         </svg>
 
-        <!-- テーマ4: 祝賀パーティー -->
+        <!-- 4. パーティー（シャンパン灯り） -->
         <svg id="svg-party" class="deco-svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
-          <rect x="28" y="28" width="1024" height="1864" rx="34" fill="none" stroke="#facc15" stroke-width="10"/>
-          <path d="M0 95 Q270 195 540 120 Q810 195 1080 95" fill="none" stroke="#fef08a" stroke-width="5"/>
-          <circle cx="120" cy="138" r="18" fill="#fef08a"/><circle cx="120" cy="138" r="32" fill="#fde047" opacity="0.28"/>
-          <circle cx="260" cy="158" r="16" fill="#fbcfe8"/><circle cx="260" cy="158" r="30" fill="#f472b6" opacity="0.28"/>
-          <circle cx="400" cy="148" r="18" fill="#fef08a"/><circle cx="400" cy="148" r="32" fill="#fde047" opacity="0.28"/>
-          <circle cx="540" cy="122" r="20" fill="#ffffff"/><circle cx="540" cy="122" r="36" fill="#fde047" opacity="0.35"/>
-          <circle cx="680" cy="148" r="18" fill="#bae6fd"/><circle cx="680" cy="148" r="32" fill="#38bdf8" opacity="0.28"/>
-          <circle cx="820" cy="158" r="16" fill="#fbcfe8"/><circle cx="820" cy="158" r="30" fill="#f472b6" opacity="0.28"/>
-          <circle cx="960" cy="138" r="18" fill="#fef08a"/><circle cx="960" cy="138" r="32" fill="#fde047" opacity="0.28"/>
-          <g transform="translate(540, 250)">
-            <rect x="-290" y="-50" width="580" height="100" rx="50" fill="rgba(131,24,67,0.9)" stroke="#fde047" stroke-width="6"/>
-            <text x="0" y="15" text-anchor="middle" fill="#fef08a" font-size="44" font-weight="900" font-family="Hiragino Kaku Gothic ProN, Noto Sans JP, sans-serif">おめでとう！二十歳</text>
+          <rect x="34" y="34" width="1012" height="1852" rx="30" fill="none" stroke="rgba(229,193,88,0.75)" stroke-width="5"/>
+          <path d="M0 86 Q270 165 540 106 Q810 165 1080 86" fill="none" stroke="rgba(254,240,138,0.55)" stroke-width="3"/>
+          <circle cx="140" cy="120" r="10" fill="#fef08a"/><circle cx="140" cy="120" r="24" fill="#fde047" opacity="0.22"/>
+          <circle cx="340" cy="134" r="9" fill="#fbcfe8"/><circle cx="340" cy="134" r="22" fill="#f472b6" opacity="0.2"/>
+          <circle cx="540" cy="108" r="11" fill="#ffffff"/><circle cx="540" cy="108" r="26" fill="#fde047" opacity="0.26"/>
+          <circle cx="740" cy="134" r="9" fill="#bae6fd"/><circle cx="740" cy="134" r="22" fill="#38bdf8" opacity="0.2"/>
+          <circle cx="940" cy="120" r="10" fill="#fef08a"/><circle cx="940" cy="120" r="24" fill="#fde047" opacity="0.22"/>
+          <g transform="translate(540, 218)">
+            <rect x="-255" y="-42" width="510" height="84" rx="42" fill="rgba(49,16,42,0.84)" stroke="rgba(229,193,88,0.85)" stroke-width="3"/>
+            <text x="0" y="13" text-anchor="middle" fill="#fef08a" font-size="36" font-weight="800" letter-spacing="4" font-family="Shippori Mincho, serif">おめでとう！二十歳</text>
           </g>
-          <path d="M40 1480 C90 1420, 45 1350, 110 1300" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
-          <path d="M60 1540 C130 1490, 95 1410, 160 1360" fill="none" stroke="#f472b6" stroke-width="9" stroke-linecap="round"/>
-          <path d="M1040 1460 C980 1400, 1025 1320, 960 1270" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
-          <path d="M1010 1520 C940 1460, 980 1380, 920 1330" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
-          <path d="M125 320 L139 354 L173 368 L139 382 L125 416 L111 382 L77 368 L111 354 Z" fill="#fef08a"/>
-          <path d="M955 340 L969 374 L1003 388 L969 402 L955 436 L941 402 L907 388 L941 374 Z" fill="#fbcfe8"/>
         </svg>
 
-        <!-- テーマ5: AR立て看板（背景はシンプルな金縁のみで看板が主役） -->
+        <!-- 5. AR看板（余白を抑えた上品な金枠） -->
         <svg id="svg-signboard" class="deco-svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
-          <rect x="24" y="24" width="1032" height="1872" rx="28" fill="none" stroke="rgba(250,204,21,0.55)" stroke-width="6"/>
+          <rect x="28" y="28" width="1024" height="1864" rx="24" fill="none" stroke="rgba(201,162,63,0.45)" stroke-width="4"/>
         </svg>
 
-        <!-- 右側のAR立て看板本体（第5タイプ表示時のみ出現） -->
+        <!-- 第5タイプ本体: 毛筆AR立て看板 -->
         <aside id="arSignboard" class="ar-signboard" aria-label="AR立て看板">
           <div class="sign-board-body">
             <div class="sign-columns">
               <div class="sign-col-main">祝　二十歳を祝う会</div>
               <div class="sign-col-date">令和九年一月九日</div>
-              <div class="sign-col-venue">　中島村生涯学習センター輝ら里</div>
+              <div class="sign-col-venue">中島村生涯学習センター輝ら里</div>
             </div>
           </div>
           <div class="sign-legs">
@@ -712,7 +667,7 @@ index.html
       <div class="frame-tabs" role="tablist">
         <button class="tab-btn active" data-theme="theme-tsubaki" data-svg="svg-tsubaki" data-label="二十歳を祝う会・和モダン" type="button">和モダン</button>
         <button class="tab-btn" data-theme="theme-cheki" data-svg="svg-cheki" data-label="HAPPY 20th" type="button">チェキ風</button>
-        <button class="tab-btn" data-theme="theme-pop" data-svg="svg-pop" data-label="HAPPY 20th!!" type="button">ポップ</button>
+        <button class="tab-btn" data-theme="theme-pop" data-svg="svg-pop" data-label="HAPPY 20th" type="button">ポップ</button>
         <button class="tab-btn" data-theme="theme-party" data-svg="svg-party" data-label="祝賀パーティー" type="button">パーティー</button>
         <button class="tab-btn" data-theme="theme-signboard" data-svg="svg-signboard" data-label="記念立て看板" type="button">AR看板</button>
       </div>
@@ -751,8 +706,9 @@ index.html
     const EVENT_DATE_EN = "2027.01.09 Sat";
     const VENUE_NAME = "中島村生涯学習センター輝ら里";
     const DEFAULT_MASCOT_SRC = "./両手を広げる.jpg";
-    const CANVAS_FONT_JP = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif';
-    const CANVAS_FONT_MINCHO = '"Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif';
+    const CANVAS_FONT_JP = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif';
+    const CANVAS_FONT_MINCHO = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
+    const CANVAS_FONT_BRUSH = '"Yuji Syuku", "HG正楷書体-PRO", "HGS行書体", "Shippori Mincho", serif';
 
     const state = {
       theme: "theme-tsubaki",
@@ -830,7 +786,6 @@ index.html
       c.height = h;
       const ctx = c.getContext("2d");
       ctx.drawImage(img, 0, 0);
-
       if (!state.removeWhiteBg) return c;
 
       const data = ctx.getImageData(0, 0, w, h);
@@ -844,12 +799,8 @@ index.html
         return px[i] >= threshold && px[i + 1] >= threshold && px[i + 2] >= threshold;
       };
 
-      for (let x = 0; x < w; x++) {
-        queue.push(x, (h - 1) * w + x);
-      }
-      for (let y = 0; y < h; y++) {
-        queue.push(y * w, y * w + (w - 1));
-      }
+      for (let x = 0; x < w; x++) queue.push(x, (h - 1) * w + x);
+      for (let y = 0; y < h; y++) queue.push(y * w, y * w + (w - 1));
 
       let head = 0;
       while (head < queue.length) {
@@ -857,7 +808,6 @@ index.html
         if (visited[idx]) continue;
         visited[idx] = 1;
         if (!isWhite(idx)) continue;
-
         px[idx * 4 + 3] = 0;
         const x = idx % w;
         const y = (idx - x) / w;
@@ -866,7 +816,6 @@ index.html
         if (y > 0) queue.push(idx - w);
         if (y < h - 1) queue.push(idx + w);
       }
-
       ctx.putImageData(data, 0, 0);
       return c;
     }
@@ -887,9 +836,7 @@ index.html
     }
 
     async function startCamera() {
-      if (currentStream) {
-        currentStream.getTracks().forEach((t) => t.stop());
-      }
+      if (currentStream) currentStream.getTracks().forEach((t) => t.stop());
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -930,10 +877,7 @@ index.html
           URL.revokeObjectURL(url);
           resolve();
         };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          resolve();
-        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(); };
         img.src = url;
       });
     }
@@ -944,61 +888,70 @@ index.html
       ctx.fillStyle = color;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      Array.from(text).forEach((ch, idx) => {
-        ctx.fillText(ch, x, y + idx * lineHeight);
-      });
+      Array.from(text).forEach((ch, idx) => ctx.fillText(ch, x, y + idx * lineHeight));
       ctx.restore();
     }
 
     function drawArSignboardToCanvas(ctx, W, H) {
       if (state.theme !== "theme-signboard") return;
-      const boardW = 240;
-      const boardH = 660;
-      const x = W - boardW - 44;
-      const y = H * 0.48 - boardH * 0.5;
+      const boardW = 285;
+      const boardH = 760;
+      const x = W - boardW - 38;
+      const y = H * 0.46 - boardH * 0.5;
 
       ctx.save();
-      ctx.fillStyle = "rgba(0,0,0,0.42)";
+      ctx.shadowColor = "rgba(0,0,0,0.55)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 18;
+
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.beginPath();
-      ctx.ellipse(x + boardW * 0.52, y + boardH + 48, 106, 22, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + boardW * 0.52, y + boardH + 56, 124, 24, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#6b3e26";
+      ctx.shadowColor = "transparent";
+      ctx.fillStyle = "#4a2917";
       ctx.beginPath();
-      ctx.moveTo(x + 36, y + boardH - 6);
-      ctx.lineTo(x + 58, y + boardH - 6);
-      ctx.lineTo(x + 32, y + boardH + 48);
-      ctx.lineTo(x + 10, y + boardH + 48);
+      ctx.moveTo(x + 42, y + boardH - 6);
+      ctx.lineTo(x + 68, y + boardH - 6);
+      ctx.lineTo(x + 38, y + boardH + 56);
+      ctx.lineTo(x + 12, y + boardH + 56);
       ctx.closePath();
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(x + boardW - 58, y + boardH - 6);
-      ctx.lineTo(x + boardW - 36, y + boardH - 6);
-      ctx.lineTo(x + boardW - 10, y + boardH + 48);
-      ctx.lineTo(x + boardW - 32, y + boardH + 48);
+      ctx.moveTo(x + boardW - 68, y + boardH - 6);
+      ctx.lineTo(x + boardW - 42, y + boardH - 6);
+      ctx.lineTo(x + boardW - 12, y + boardH + 56);
+      ctx.lineTo(x + boardW - 38, y + boardH + 56);
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = "#fffdf7";
-      ctx.strokeStyle = "#6b3e26";
-      ctx.lineWidth = 14;
+      const paperGrad = ctx.createLinearGradient(x, y, x, y + boardH);
+      paperGrad.addColorStop(0, "#fffdf6");
+      paperGrad.addColorStop(1, "#f2e8d2");
+      ctx.fillStyle = paperGrad;
+      ctx.strokeStyle = "#4a2917";
+      ctx.lineWidth = 18;
       ctx.beginPath();
-      ctx.roundRect(x, y, boardW, boardH, 14);
+      ctx.roundRect(x, y, boardW, boardH, 12);
       ctx.fill();
       ctx.stroke();
 
-      ctx.strokeStyle = "#d4af37";
+      ctx.strokeStyle = "#c9a23f";
       ctx.lineWidth = 4;
-      ctx.strokeRect(x + 10, y + 10, boardW - 20, boardH - 20);
+      ctx.strokeRect(x + 14, y + 14, boardW - 28, boardH - 28);
 
-      drawVerticalText(ctx, "祝　二十歳を祝う会", x + boardW - 46, y + 66, 46, `800 38px ${CANVAS_FONT_MINCHO}`, "#9f1239");
-      drawVerticalText(ctx, "令和九年一月九日", x + boardW - 118, y + 74, 36, `700 30px ${CANVAS_FONT_MINCHO}`, "#1f2937");
-      drawVerticalText(ctx, "　中島村生涯学習センター輝ら里", x + boardW - 184, y + 54, 24, `700 21px ${CANVAS_FONT_MINCHO}`, "#374151");
+      drawVerticalText(ctx, "祝　二十歳を祝う会", x + boardW - 58, y + 76, 60, `400 52px ${CANVAS_FONT_BRUSH}`, "#881337");
+      drawVerticalText(ctx, "令和九年一月九日", x + boardW - 142, y + 108, 44, `400 38px ${CANVAS_FONT_BRUSH}`, "#181412");
+      drawVerticalText(ctx, "中島村生涯学習センター輝ら里", x + boardW - 216, y + 150, 31, `400 28px ${CANVAS_FONT_BRUSH}`, "#292524");
       ctx.restore();
     }
 
     async function capturePhoto() {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
       const W = 1080;
       const H = 1920;
       const canvas = document.createElement("canvas");
@@ -1028,8 +981,8 @@ index.html
         ctx.restore();
       } else {
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#27272a");
-        grad.addColorStop(1, "#09090b");
+        grad.addColorStop(0, "#222630");
+        grad.addColorStop(1, "#090b10");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
       }
@@ -1038,39 +991,39 @@ index.html
       drawArSignboardToCanvas(ctx, W, H);
 
       const isCheki = state.theme === "theme-cheki";
-      const footerY = isCheki ? H - 220 : H - 245;
+      const footerY = isCheki ? H - 220 : H - 240;
       if (!isCheki) {
         ctx.fillStyle = state.theme === "theme-tsubaki"
-          ? "rgba(69, 10, 25, 0.86)"
+          ? "rgba(76, 5, 25, 0.88)"
           : state.theme === "theme-pop"
-            ? "rgba(17, 24, 39, 0.9)"
+            ? "rgba(15, 23, 42, 0.88)"
             : state.theme === "theme-signboard"
-              ? "rgba(55, 34, 20, 0.85)"
-              : "rgba(90, 18, 56, 0.88)";
-        ctx.strokeStyle = state.theme === "theme-pop" ? "#f472b6" : "#fde047";
-        ctx.lineWidth = 4;
+              ? "rgba(24, 18, 14, 0.78)"
+              : "rgba(49, 16, 42, 0.88)";
+        ctx.strokeStyle = state.theme === "theme-pop" ? "rgba(244,114,182,0.85)" : "#e5c158";
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
-        ctx.roundRect(42, footerY, W - 320, 190, 28);
+        ctx.roundRect(44, footerY, W - 310, 182, 24);
         ctx.fill();
         ctx.stroke();
       }
 
       ctx.textBaseline = "middle";
-      ctx.fillStyle = isCheki ? "#be185d" : (state.theme === "theme-pop" ? "#38bdf8" : "#fbcfe8");
-      ctx.font = `800 30px ${CANVAS_FONT_JP}`;
-      ctx.fillText(state.label, isCheki ? 58 : 74, footerY + 42);
+      ctx.fillStyle = isCheki ? "#9f1239" : (state.theme === "theme-pop" ? "#7dd3fc" : "#fde68a");
+      ctx.font = `700 28px ${CANVAS_FONT_JP}`;
+      ctx.fillText(state.label, isCheki ? 58 : 74, footerY + 40);
 
       const dateText = state.useJpDate ? EVENT_DATE_JP : EVENT_DATE_EN;
-      ctx.fillStyle = isCheki ? "#18181b" : "#fde047";
-      ctx.font = `800 42px ${CANVAS_FONT_JP}`;
-      ctx.fillText(dateText, isCheki ? 58 : 74, footerY + 98);
+      ctx.fillStyle = isCheki ? "#18181b" : "#fde68a";
+      ctx.font = `800 40px ${CANVAS_FONT_MINCHO}`;
+      ctx.fillText(dateText, isCheki ? 58 : 74, footerY + 95);
 
       ctx.fillStyle = isCheki ? "#3f3f46" : "#f8fafc";
-      ctx.font = `700 31px ${CANVAS_FONT_JP}`;
-      ctx.fillText(VENUE_NAME, isCheki ? 58 : 74, footerY + 150);
+      ctx.font = `600 30px ${CANVAS_FONT_JP}`;
+      ctx.fillText(VENUE_NAME, isCheki ? 58 : 74, footerY + 146);
 
       if (state.showMascot && state.processedMascotCanvas) {
-        drawContain(ctx, state.processedMascotCanvas, W - 266, H - 365, 232, 315);
+        drawContain(ctx, state.processedMascotCanvas, W - 252, H - 350, 214, 298);
       }
 
       el.flash.classList.add("active");
@@ -1082,10 +1035,7 @@ index.html
     }
 
     async function runShutter() {
-      if (!state.useTimer) {
-        capturePhoto();
-        return;
-      }
+      if (!state.useTimer) { capturePhoto(); return; }
       for (let n = 3; n >= 1; n--) {
         el.countdown.textContent = String(n);
         el.countdown.classList.add("show");
@@ -1102,10 +1052,7 @@ index.html
         const blob = await res.blob();
         const file = new File([blob], "kirari-20th-20270109.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "二十歳を祝う会 記念写真"
-          });
+          await navigator.share({ files: [file], title: "二十歳を祝う会 記念写真" });
           showToast("共有シートを開きました");
           return;
         }
@@ -1129,16 +1076,8 @@ index.html
       });
     });
 
-    el.dateModeBtn.addEventListener("click", () => {
-      state.useJpDate = !state.useJpDate;
-      updateLabels();
-    });
-
-    el.toggleMascotBtn.addEventListener("click", () => {
-      state.showMascot = !state.showMascot;
-      updateLabels();
-    });
-
+    el.dateModeBtn.addEventListener("click", () => { state.useJpDate = !state.useJpDate; updateLabels(); });
+    el.toggleMascotBtn.addEventListener("click", () => { state.showMascot = !state.showMascot; updateLabels(); });
     el.toggleBgBtn.addEventListener("click", () => {
       state.removeWhiteBg = !state.removeWhiteBg;
       if (state.rawMascotImg) applyMascotImage(state.rawMascotImg);
@@ -1157,16 +1096,8 @@ index.html
       reader.readAsDataURL(file);
     });
 
-    el.timerBtn.addEventListener("click", () => {
-      state.useTimer = !state.useTimer;
-      updateLabels();
-    });
-
-    el.switchCamBtn.addEventListener("click", () => {
-      state.facingMode = state.facingMode === "user" ? "environment" : "user";
-      startCamera();
-    });
-
+    el.timerBtn.addEventListener("click", () => { state.useTimer = !state.useTimer; updateLabels(); });
+    el.switchCamBtn.addEventListener("click", () => { state.facingMode = state.facingMode === "user" ? "environment" : "user"; startCamera(); });
     el.shutterBtn.addEventListener("click", runShutter);
     el.shareSaveBtn.addEventListener("click", saveOrSharePhoto);
     el.retakeBtn.addEventListener("click", () => el.resultModal.classList.remove("show"));
