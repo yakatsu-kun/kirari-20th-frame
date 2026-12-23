@@ -1,10 +1,8 @@
-index.html
-100%
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>二十歳を祝う会 フォトフレーム｜中島村生涯学習センター輝ら里</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -527,11 +525,27 @@ index.html
       white-space: nowrap;
     }
     .toast.show { opacity: 1; }
-  </style>
+  
+body,.app{background:radial-gradient(ellipse at top left,#84102b,transparent 58%),radial-gradient(ellipse at bottom right,#621028,transparent 55%),#180613}
+.app{max-width:620px;box-shadow:0 0 70px #10051066}
+.topbar,.controls{background:#200711ba;border-color:#eac08060;padding:10px}
+.topbar strong{font:800 clamp(14px,4vw,22px) var(--mincho-font);color:#ffe9ad}
+.stage-wrap{container-type:size;padding:7px}
+.stage{width:min(100cqw,56.25cqh);height:auto;max-height:none;box-shadow:0 0 0 1px #ffc967,0 12px 35px #03000788}
+.frame-ui{display:none}
+#printLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:16}
+.demo-bg{background:radial-gradient(ellipse at 50% 5%,#983249,transparent 55%),linear-gradient(140deg,#46102c,#120d22 70%,#691023);padding:0 32% 0 6%;font-size:clamp(10px,3.4cqw,15px);color:#fff2de;line-height:2}
+.btn{padding:8px;font-size:11px}
+.tab-btn{padding:9px 1px;font-size:clamp(10px,2.8vw,13px);border-radius:20px}
+.tab-btn.active,.btn.active{color:#590820;background:linear-gradient(115deg,#d99844,#fff2c1,#e7af56);border-color:#ffedbb}
+.shutter-btn{border:4px double #ffe5a4;background:radial-gradient(circle at 40% 20%,#ff5964,#dc0029 54%,#8d001b);box-shadow:0 0 0 2px #9b692d,0 0 22px #fc184b99}
+button:active{transform:scale(.95)}
+@media(max-height:510px){.app{overflow:auto}.stage-wrap{min-height:355px}}
+</style>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+    <header class="topbar"><strong>二十歳を祝う会</strong>
       <div class="topbar-group">
         <button id="dateModeBtn" class="btn" type="button">和暦表示</button>
         <button id="toggleMascotBtn" class="btn active" type="button">なかじぞう ON</button>
@@ -547,7 +561,7 @@ index.html
       <section id="stage" class="stage theme-tsubaki" aria-label="フォトフレームプレビュー">
         <video id="video" class="mirrored" autoplay playsinline muted></video>
         <div id="demoBg" class="demo-bg">
-          カメラ未起動プレビュー<br />（HTTPSのスマホブラウザでカメラが起動します）
+          カメラのプレビュー<br>HTTPSで開き、カメラを許可してください
         </div>
 
         <!-- 1. 和モダン（金箔×椿・洗練版） -->
@@ -629,20 +643,7 @@ index.html
         </svg>
 
         <!-- 第5タイプ本体: 毛筆AR立て看板 -->
-        <aside id="arSignboard" class="ar-signboard" aria-label="AR立て看板">
-          <div class="sign-board-body">
-            <div class="sign-columns">
-              <div class="sign-col-main">祝　二十歳を祝う会</div>
-              <div class="sign-col-date">令和九年一月九日</div>
-              <div class="sign-col-venue">中島村生涯学習センター輝ら里</div>
-            </div>
-          </div>
-          <div class="sign-legs">
-            <div class="sign-leg left"></div>
-            <div class="sign-leg right"></div>
-          </div>
-          <div class="sign-shadow"></div>
-        </aside>
+        <canvas id="printLayer" width="1080" height="1920"></canvas>
 
         <!-- 共通UI -->
         <div class="frame-ui">
@@ -669,7 +670,7 @@ index.html
         <button class="tab-btn" data-theme="theme-cheki" data-svg="svg-cheki" data-label="HAPPY 20th" type="button">チェキ風</button>
         <button class="tab-btn" data-theme="theme-pop" data-svg="svg-pop" data-label="HAPPY 20th" type="button">ポップ</button>
         <button class="tab-btn" data-theme="theme-party" data-svg="svg-party" data-label="祝賀パーティー" type="button">パーティー</button>
-        <button class="tab-btn" data-theme="theme-signboard" data-svg="svg-signboard" data-label="記念立て看板" type="button">AR看板</button>
+        <button class="tab-btn" data-theme="theme-signboard" data-svg="svg-signboard" data-label="二十歳を祝う会" type="button">AR看板</button>
       </div>
       <div class="action-row">
         <div class="sub-actions">
@@ -759,7 +760,7 @@ index.html
       showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2200);
     }
 
-    function updateLabels() {
+    function updateLabels() { repaint();
       el.adminButtons.classList.toggle("hidden", !SHOW_ADMIN_BUTTONS);
       el.captionTitle.textContent = state.label;
       el.captionDate.textContent = state.useJpDate ? EVENT_DATE_JP : EVENT_DATE_EN;
@@ -823,7 +824,7 @@ index.html
     function applyMascotImage(img) {
       state.rawMascotImg = img;
       const processed = removeOuterWhiteBg(img);
-      state.processedMascotCanvas = processed;
+      state.processedMascotCanvas = processed; repaint();
       el.mascotImg.src = processed.toDataURL("image/png");
     }
 
@@ -831,7 +832,7 @@ index.html
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.onload = () => applyMascotImage(img);
-      img.onerror = () => el.mascotSlot.classList.add("hidden");
+      img.onerror = () => {el.toggleMascotBtn.hidden=true};
       img.src = url;
     }
 
@@ -892,63 +893,78 @@ index.html
       ctx.restore();
     }
 
-    function drawArSignboardToCanvas(ctx, W, H) {
-      if (state.theme !== "theme-signboard") return;
-      const boardW = 285;
-      const boardH = 760;
-      const x = W - boardW - 38;
-      const y = H * 0.46 - boardH * 0.5;
+    function drawArSignboardToCanvas(c,W,H){
+ if(state.theme!=="theme-signboard")return;
+ c.save();c.scale(W/1080,H/1920);
+ let seed=134,rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ function grad(x,y,u,v,...colors){let g=c.createLinearGradient(x,y,u,v);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));return g}
+ function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+ const gold=grad(0,0,1080,400,'#b8771a','#fff6b1','#e9ab43','#fffad6','#b77413');
+ function flower(x,y,r,color){
+ c.save();c.translate(x,y);c.scale(r,r);c.rotate(rand()*3);
+ for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.fillStyle=color;c.strokeStyle='#ffe4a5';c.lineWidth=.018;c.beginPath();c.ellipse(0,-.51,.29,.49,0,0,7);c.fill();c.stroke()}
+ for(let i=0;i<18;i++){c.rotate(Math.PI/9);box(0,0,.014,.39,'#efbc58');c.fillStyle='#ffdd88';c.beginPath();c.arc(0,.395,.036,0,7);c.fill()}
+ c.restore()}
+ for(let k=0;k<2;k++){
+ c.save();if(k){c.translate(1080,1920);c.rotate(Math.PI)}
+ for(let j=0;j<9;j++){c.beginPath();c.moveTo(-30,235+j*9);c.bezierCurveTo(380,-210+j*8,700,355+j*8,1130,16+j*9);c.lineWidth=j===4?15:3;c.strokeStyle=j===4?'#bd0c31':gold;c.stroke()}
+ for(let i=0;i<155;i++){let x=rand()*1080,y=rand()**2*390;c.save();c.translate(x,y);c.rotate(rand()*3);box(0,0,4+rand()*11,5+rand()*19,['#ffd261','#fff6b7','#dc2041'][i%3]);c.restore()}
+ flower(44,212,90,'#fff3df');flower(205,40,91,'#f46572');flower(80,73,121,'#ba0028');flower(1015,70,102,'#ad022b');flower(914,18,64,'#fff6dc');c.restore()}
+ c.textAlign='center';c.fillStyle=gold;c.font='bold 84px Georgia,serif';c.fillText('HATACHI',540,293);c.font='bold 30px Georgia,serif';c.fillText('N A K A J I M A     /     2 0 2 7',540,350);
+ c.translate(728,552);c.transform(1,.022,-.014,1,0,0);
+ c.save();c.scale(1,.16);let shadow=c.createRadialGradient(152,6320,1,152,6320,212);shadow.addColorStop(0,'#100704df');shadow.addColorStop(1,'#10070400');box(-65,6100,440,440,shadow);c.restore();
+ function wood(x,y,w,h){box(x,y,w,h,grad(x,0,x+w,0,'#32170c','#aa6030','#663017','#34170d'));for(let i=0;i<w*2;i++)box(x+rand()*w,y,rand(),h,rand()<.5?'#fff3bb18':'#25080038')}
+ for(let x of [28,225]){wood(x,887,36,121);wood(x-20,983,78,25);box(x-20,983,78,4,'#da985f')}
+ c.shadowColor='#100600aa';c.shadowBlur=28;c.shadowOffsetX=9;c.shadowOffsetY=15;box(0,0,302,921,'#351709');c.shadowColor='transparent';
+ wood(0,0,291,914);box(4,4,283,906,'#442010');box(8,8,275,898,grad(0,0,290,914,'#efc06f','#91501a','#ffefac','#b47630'));box(13,13,265,888,'#361804');
+ box(17,17,257,880,grad(17,0,275,20,'#ccbaa0','#fff9ea','#fffdf7','#f6ecd9'));box(17,17,257,45,grad(0,17,0,62,'#41260955','#41260900'));
+ for(let i=0;i<25000;i++)box(17+rand()*255,17+rand()*878,rand()*2,1,'#71380b12');
+ c.textBaseline='middle';
+ function col(t,x,y,size,dy,color){c.fillStyle=color;c.font='400 '+size+'px '+CANVAS_FONT_BRUSH;for(let a of t){c.save();c.translate(x,y);if(a==='ー')c.rotate(Math.PI/2);c.fillText(a,0,0);c.restore();y+=dy}}
+ col('祝',186,119,92,0,'#ba101c');col('二十歳を祝う会',186,245,81,91,'#120e0b');col('令和九年一月九日',87,148,32,39,'#201812');col('中島村生涯学習センター輝ら里',85,506,23,25,'#29211a');
+ c.restore()
+}
+function repaint(){
+ const c=document.querySelector('#printLayer').getContext('2d');c.clearRect(0,0,1080,1920);drawArSignboardToCanvas(c,1080,1920);footer(c,1080,1920)
+}
+function footer(ctx,W,H){const isCheki = state.theme === "theme-cheki";
+      const footerY = isCheki ? H - 220 : H - 240;
+      if (!isCheki) {
+        ctx.fillStyle = state.theme === "theme-tsubaki"
+          ? "rgba(76, 5, 25, 0.88)"
+          : state.theme === "theme-pop"
+            ? "rgba(15, 23, 42, 0.88)"
+            : state.theme === "theme-signboard"
+              ? "rgba(24, 18, 14, 0.78)"
+              : "rgba(49, 16, 42, 0.88)";
+        ctx.strokeStyle = state.theme === "theme-pop" ? "rgba(244,114,182,0.85)" : "#e5c158";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.roundRect(44, footerY, W - 310, 182, 24);
+        ctx.fill();
+        ctx.stroke();
+      }
 
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.55)";
-      ctx.shadowBlur = 32;
-      ctx.shadowOffsetY = 18;
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = isCheki ? "#9f1239" : (state.theme === "theme-pop" ? "#7dd3fc" : "#fde68a");
+      ctx.font = `700 28px ${CANVAS_FONT_JP}`;
+      ctx.fillText(state.label, isCheki ? 58 : 74, footerY + 40);
 
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.beginPath();
-      ctx.ellipse(x + boardW * 0.52, y + boardH + 56, 124, 24, 0, 0, Math.PI * 2);
-      ctx.fill();
+      const dateText = state.useJpDate ? EVENT_DATE_JP : EVENT_DATE_EN;
+      ctx.fillStyle = isCheki ? "#18181b" : "#fde68a";
+      ctx.font = `800 40px ${CANVAS_FONT_MINCHO}`;
+      ctx.fillText(dateText, isCheki ? 58 : 74, footerY + 95);
 
-      ctx.shadowColor = "transparent";
-      ctx.fillStyle = "#4a2917";
-      ctx.beginPath();
-      ctx.moveTo(x + 42, y + boardH - 6);
-      ctx.lineTo(x + 68, y + boardH - 6);
-      ctx.lineTo(x + 38, y + boardH + 56);
-      ctx.lineTo(x + 12, y + boardH + 56);
-      ctx.closePath();
-      ctx.fill();
+      ctx.fillStyle = isCheki ? "#3f3f46" : "#f8fafc";
+      ctx.font = `600 30px ${CANVAS_FONT_JP}`;
+      ctx.fillText(VENUE_NAME, isCheki ? 58 : 74, footerY + 146);
 
-      ctx.beginPath();
-      ctx.moveTo(x + boardW - 68, y + boardH - 6);
-      ctx.lineTo(x + boardW - 42, y + boardH - 6);
-      ctx.lineTo(x + boardW - 12, y + boardH + 56);
-      ctx.lineTo(x + boardW - 38, y + boardH + 56);
-      ctx.closePath();
-      ctx.fill();
+      if (state.showMascot && state.processedMascotCanvas) {
+        drawContain(ctx, state.processedMascotCanvas, W - 252, H - 350, 214, 298);
+      }
 
-      const paperGrad = ctx.createLinearGradient(x, y, x, y + boardH);
-      paperGrad.addColorStop(0, "#fffdf6");
-      paperGrad.addColorStop(1, "#f2e8d2");
-      ctx.fillStyle = paperGrad;
-      ctx.strokeStyle = "#4a2917";
-      ctx.lineWidth = 18;
-      ctx.beginPath();
-      ctx.roundRect(x, y, boardW, boardH, 12);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = "#c9a23f";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(x + 14, y + 14, boardW - 28, boardH - 28);
-
-      drawVerticalText(ctx, "祝　二十歳を祝う会", x + boardW - 58, y + 76, 60, `400 52px ${CANVAS_FONT_BRUSH}`, "#881337");
-      drawVerticalText(ctx, "令和九年一月九日", x + boardW - 142, y + 108, 44, `400 38px ${CANVAS_FONT_BRUSH}`, "#181412");
-      drawVerticalText(ctx, "中島村生涯学習センター輝ら里", x + boardW - 216, y + 150, 31, `400 28px ${CANVAS_FONT_BRUSH}`, "#292524");
-      ctx.restore();
-    }
-
-    async function capturePhoto() {
+      }
+async function capturePhoto() {
       if (document.fonts && document.fonts.ready) {
         try { await document.fonts.ready; } catch (_) {}
       }
@@ -990,43 +1006,8 @@ index.html
       await drawSvgOverlayToCanvas(ctx, state.svgId, W, H);
       drawArSignboardToCanvas(ctx, W, H);
 
-      const isCheki = state.theme === "theme-cheki";
-      const footerY = isCheki ? H - 220 : H - 240;
-      if (!isCheki) {
-        ctx.fillStyle = state.theme === "theme-tsubaki"
-          ? "rgba(76, 5, 25, 0.88)"
-          : state.theme === "theme-pop"
-            ? "rgba(15, 23, 42, 0.88)"
-            : state.theme === "theme-signboard"
-              ? "rgba(24, 18, 14, 0.78)"
-              : "rgba(49, 16, 42, 0.88)";
-        ctx.strokeStyle = state.theme === "theme-pop" ? "rgba(244,114,182,0.85)" : "#e5c158";
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.roundRect(44, footerY, W - 310, 182, 24);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = isCheki ? "#9f1239" : (state.theme === "theme-pop" ? "#7dd3fc" : "#fde68a");
-      ctx.font = `700 28px ${CANVAS_FONT_JP}`;
-      ctx.fillText(state.label, isCheki ? 58 : 74, footerY + 40);
-
-      const dateText = state.useJpDate ? EVENT_DATE_JP : EVENT_DATE_EN;
-      ctx.fillStyle = isCheki ? "#18181b" : "#fde68a";
-      ctx.font = `800 40px ${CANVAS_FONT_MINCHO}`;
-      ctx.fillText(dateText, isCheki ? 58 : 74, footerY + 95);
-
-      ctx.fillStyle = isCheki ? "#3f3f46" : "#f8fafc";
-      ctx.font = `600 30px ${CANVAS_FONT_JP}`;
-      ctx.fillText(VENUE_NAME, isCheki ? 58 : 74, footerY + 146);
-
-      if (state.showMascot && state.processedMascotCanvas) {
-        drawContain(ctx, state.processedMascotCanvas, W - 252, H - 350, 214, 298);
-      }
-
-      el.flash.classList.add("active");
+      footer(ctx,W,H);
+el.flash.classList.add("active");
       setTimeout(() => el.flash.classList.remove("active"), 180);
 
       state.capturedDataUrl = canvas.toDataURL("image/png");
@@ -1102,10 +1083,9 @@ index.html
     el.shareSaveBtn.addEventListener("click", saveOrSharePhoto);
     el.retakeBtn.addEventListener("click", () => el.resultModal.classList.remove("show"));
 
-    updateLabels();
+    document.querySelector('[data-theme="theme-signboard"]').click(); document.fonts.ready.then(repaint);
     loadMascotFromUrl(DEFAULT_MASCOT_SRC);
     startCamera();
   </script>
 </body>
 </html>
-index.html を表示しています。
