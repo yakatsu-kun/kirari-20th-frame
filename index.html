@@ -112,25 +112,33 @@
       object-fit: fill;
       pointer-events: none;
       z-index: 12;
+      display: none;
     }
 
-    .frame-missing {
+    .fallback-border {
       position: absolute;
-      inset: 16px;
-      z-index: 13;
+      inset: 12px;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 11;
+      border: 3px solid rgba(229, 193, 88, 0.75);
       display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.86);
-      border: 1px dashed rgba(250, 204, 21, 0.7);
-      font-size: 12px;
-      line-height: 1.6;
-      color: #fef3c7;
     }
-    .frame-missing.show { display: flex; }
+    .fallback-border.show { display: block; }
+
+    /* なかじぞうさんは一切加工せずそのまま表示 */
+    .mascot-raw {
+      position: absolute;
+      right: 14px;
+      bottom: 18px;
+      width: 84px;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 14;
+      display: none;
+    }
+    .mascot-raw.show { display: block; }
 
     .countdown {
       position: absolute;
@@ -307,8 +315,9 @@
         <div id="demoBg" class="demo-bg">
           カメラ未起動プレビュー<br />（HTTPSのスマホブラウザでカメラが起動します）
         </div>
+        <div id="fallbackBorder" class="fallback-border"></div>
         <img id="frameOverlay" class="frame-overlay" alt="フォトフレーム" />
-        <div id="frameMissing" class="frame-missing"></div>
+        <img id="mascotRaw" class="mascot-raw" src="./両手を広げる.jpg" alt="なかじぞうさん" />
         <div id="countdown" class="countdown"></div>
         <div id="flash" class="flash"></div>
       </section>
@@ -358,15 +367,16 @@
       facingMode: "user",
       useTimer: false,
       capturedDataUrl: "",
-      processedFrames: {}
+      loadedFrameImg: null
     };
 
     const el = {
       frameNameLabel: document.getElementById("frameNameLabel"),
       video: document.getElementById("video"),
       demoBg: document.getElementById("demoBg"),
+      fallbackBorder: document.getElementById("fallbackBorder"),
       frameOverlay: document.getElementById("frameOverlay"),
-      frameMissing: document.getElementById("frameMissing"),
+      mascotRaw: document.getElementById("mascotRaw"),
       countdown: document.getElementById("countdown"),
       flash: document.getElementById("flash"),
       timerBtn: document.getElementById("timerBtn"),
@@ -388,78 +398,29 @@
       showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2200);
     }
 
-    // 中央のカメラ枠（白い領域）を自動透過
-    function knockOutCenterWhite(img) {
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0);
-
-      const imageData = ctx.getImageData(0, 0, w, h);
-      const px = imageData.data;
-      const visited = new Uint8Array(w * h);
-      const seedX = Math.floor(w * 0.46);
-      const seedY = Math.floor(h * 0.5);
-      const queue = [seedY * w + seedX];
-      const isNearWhite = (idx) => {
-        const i = idx * 4;
-        return px[i] > 236 && px[i + 1] > 236 && px[i + 2] > 236 && px[i + 3] > 20;
-      };
-
-      if (isNearWhite(queue[0])) {
-        let head = 0;
-        while (head < queue.length) {
-          const idx = queue[head++];
-          if (visited[idx]) continue;
-          visited[idx] = 1;
-          if (!isNearWhite(idx)) continue;
-
-          px[idx * 4 + 3] = 0;
-          const x = idx % w;
-          const y = (idx - x) / w;
-          if (x > 0) queue.push(idx - 1);
-          if (x < w - 1) queue.push(idx + 1);
-          if (y > 0) queue.push(idx - w);
-          if (y < h - 1) queue.push(idx + w);
-        }
-        ctx.putImageData(imageData, 0, 0);
-      }
-      return canvas;
-    }
+    el.mascotRaw.addEventListener("load", () => el.mascotRaw.classList.add("show"));
+    el.mascotRaw.addEventListener("error", () => el.mascotRaw.classList.remove("show"));
 
     function loadFrame(id, label, src) {
       state.id = id;
       state.label = label;
       state.src = src;
+      state.loadedFrameImg = null;
       el.frameNameLabel.textContent = label;
-      el.frameMissing.classList.remove("show");
-
-      if (state.processedFrames[id]) {
-        el.frameOverlay.src = state.processedFrames[id].dataUrl;
-        el.frameOverlay.style.display = "block";
-        return;
-      }
+      el.fallbackBorder.classList.remove("show");
+      el.frameOverlay.style.display = "none";
 
       const img = new Image();
-      img.crossOrigin = "anonymous";
       img.onload = () => {
-        const processedCanvas = knockOutCenterWhite(img);
-        const dataUrl = processedCanvas.toDataURL("image/png");
-        state.processedFrames[id] = { canvas: processedCanvas, dataUrl };
-        if (state.id === id) {
-          el.frameOverlay.src = dataUrl;
-          el.frameOverlay.style.display = "block";
-        }
+        if (state.id !== id) return;
+        state.loadedFrameImg = img;
+        el.frameOverlay.src = src;
+        el.frameOverlay.style.display = "block";
       };
       img.onerror = () => {
         if (state.id !== id) return;
         el.frameOverlay.style.display = "none";
-        el.frameMissing.innerHTML =
-          `フレーム画像が見つかりません：<br><strong>${src}</strong><br>index.html と同じフォルダに配置してください。`;
-        el.frameMissing.classList.add("show");
+        el.fallbackBorder.classList.add("show");
       };
       img.src = src;
     }
@@ -517,9 +478,15 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      const frameObj = state.processedFrames[state.id];
-      if (frameObj && frameObj.canvas) {
-        ctx.drawImage(frameObj.canvas, 0, 0, W, H);
+      if (state.loadedFrameImg) {
+        ctx.drawImage(state.loadedFrameImg, 0, 0, W, H);
+      }
+
+      // なかじぞうさんは元画像のまま比率維持で描画（加工なし）
+      if (el.mascotRaw.classList.contains("show") && el.mascotRaw.naturalWidth) {
+        const mw = 210;
+        const mh = (el.mascotRaw.naturalHeight / el.mascotRaw.naturalWidth) * mw;
+        ctx.drawImage(el.mascotRaw, W - mw - 36, H - mh - 48, mw, mh);
       }
 
       el.flash.classList.add("active");
