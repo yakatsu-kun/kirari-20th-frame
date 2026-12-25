@@ -126,19 +126,6 @@
     }
     .fallback-border.show { display: block; }
 
-    /* なかじぞうさんは一切加工せずそのまま表示 */
-    .mascot-raw {
-      position: absolute;
-      right: 14px;
-      bottom: 18px;
-      width: 84px;
-      height: auto;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 14;
-      display: none;
-    }
-    .mascot-raw.show { display: block; }
 
     .countdown {
       position: absolute;
@@ -317,7 +304,6 @@
         </div>
         <div id="fallbackBorder" class="fallback-border"></div>
         <img id="frameOverlay" class="frame-overlay" alt="フォトフレーム" />
-        <img id="mascotRaw" class="mascot-raw" src="./両手を広げる.jpg" alt="なかじぞうさん" />
         <div id="countdown" class="countdown"></div>
         <div id="flash" class="flash"></div>
       </section>
@@ -376,7 +362,6 @@
       demoBg: document.getElementById("demoBg"),
       fallbackBorder: document.getElementById("fallbackBorder"),
       frameOverlay: document.getElementById("frameOverlay"),
-      mascotRaw: document.getElementById("mascotRaw"),
       countdown: document.getElementById("countdown"),
       flash: document.getElementById("flash"),
       timerBtn: document.getElementById("timerBtn"),
@@ -397,9 +382,6 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2200);
     }
-
-    el.mascotRaw.addEventListener("load", () => el.mascotRaw.classList.add("show"));
-    el.mascotRaw.addEventListener("error", () => el.mascotRaw.classList.remove("show"));
 
     function loadFrame(id, label, src) {
       state.id = id;
@@ -480,13 +462,6 @@
 
       if (state.loadedFrameImg) {
         ctx.drawImage(state.loadedFrameImg, 0, 0, W, H);
-      }
-
-      // なかじぞうさんは元画像のまま比率維持で描画（加工なし）
-      if (el.mascotRaw.classList.contains("show") && el.mascotRaw.naturalWidth) {
-        const mw = 210;
-        const mh = (el.mascotRaw.naturalHeight / el.mascotRaw.naturalWidth) * mw;
-        ctx.drawImage(el.mascotRaw, W - mw - 36, H - mh - 48, mw, mh);
       }
 
       el.flash.classList.add("active");
