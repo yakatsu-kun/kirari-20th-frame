@@ -1,136 +1,466 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>二十歳を祝う会 フォトAR|中島村</title>
-<style>
-  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:sans-serif}
-  #stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
-  #v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-  #frame{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-  #chara{position:absolute;width:34%;height:auto;left:60%;top:50%;touch-action:none;
-         transform-origin:center center;-webkit-user-drag:none;user-select:none}
-  #bar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:16px;
-       padding:16px 0 calc(16px + env(safe-area-inset-bottom));z-index:5}
-  button{font-size:18px;padding:14px 22px;border:0;border-radius:32px;background:#fff}
-  #shot{background:#e60050;color:#fff}
-  #msg{position:absolute;top:40%;width:100%;text-align:center;color:#fff;padding:0 20px;box-sizing:border-box;z-index:4}
-  #result{display:none;position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:9;
-          flex-direction:column;align-items:center;justify-content:center;gap:12px}
-  #out{max-width:90%;max-height:70%}
-  #hint{color:#fff;font-size:14px;text-align:center;padding:0 16px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>二十歳を祝う会 フォトフレーム｜中島村生涯学習センター輝ら里</title>
+  <style>
+    :root {
+      --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      --bg: #0c0e13;
+      --panel: rgba(14, 17, 24, 0.92);
+      --line: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --accent: #be123c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: var(--jp-font); }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+    .app { position: relative; width: 100%; height: 100dvh; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; background: #090b10; overflow: hidden; }
+    .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 122px); aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: #090b10; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
+    video, .demo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #090b10; }
+    video.mirrored { transform: scaleX(-1); }
+    .demo-bg { background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.25), transparent 45%), radial-gradient(circle at 75% 70%, rgba(229, 193, 88, 0.22), transparent 45%), linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.72); font-size: 13px; text-align: center; padding: 24px; }
+    .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 12; display: none; }
+    .mascot-raw { position: absolute; left: 74%; top: 76%; width: 22%; height: auto; object-fit: contain; z-index: 16; display: none; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
+    .mascot-raw.show { display: block; }
+    .mascot-raw.dragging { cursor: grabbing; outline: 2px dashed rgba(253, 230, 138, 0.9); border-radius: 10px; }
+    .countdown { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; font-size: 88px; font-weight: 900; color: #fff; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65); background: rgba(0, 0, 0, 0.28); }
+    .countdown.show { display: flex; }
+    .flash { position: absolute; inset: 0; z-index: 25; background: #fff; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out; }
+    .flash.active { opacity: 0.92; }
+    .controls { position: relative; z-index: 30; padding: 4px 6px 6px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+    .frame-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .frame-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #e5c158; color: #fff; }
+    .toggle-row { display: flex; align-items: center; gap: 4px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .toggle-row::-webkit-scrollbar { display: none; }
+    .size-ctrl { display: flex; align-items: center; gap: 3px; }
+    .size-range { width: 72px; accent-color: #d97706; }
+    .action-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn.icon-btn { padding: 3px 7px; font-size: 12px; line-height: 1.1; }
+    .btn.active { background: var(--accent); border-color: rgba(253, 164, 175, 0.75); color: #fff; }
+    .btn.mascot-on { background: #d97706; border-color: #fde68a; color: #fff; }
+    .btn[hidden] { display: none; }
+    .shutter-btn { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.45); }
+    .sub-actions { display: flex; gap: 6px; justify-content: flex-start; }
+    .sub-actions.right { justify-content: flex-end; }
+    .modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.85); }
+    .modal.show { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; max-height: 92dvh; overflow-y: auto; background: #161a24; border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-card img { width: 100%; border-radius: 12px; display: block; }
+    .save-guide { padding: 10px 12px; border-radius: 12px; background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.45); font-size: 12px; line-height: 1.55; color: #fef3c7; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
-<div id="stage">
-  <video id="v" playsinline muted autoplay></video>
-  <img id="frame" alt="">
-  <img id="chara" src="chara.png" alt="">
-  <div id="msg">カメラの使用を許可してください</div>
-  <div id="bar">
-    <button id="flip">カメラ切替</button>
-    <button id="shot">撮影</button>
+  <div class="app">
+    <header class="topbar">
+      <span>二十歳を祝う会 記念フォト</span>
+      <span id="frameNameLabel">ノーマル</span>
+    </header>
+    <main class="stage-wrap">
+      <section id="stage" class="stage" aria-label="フォトフレームプレビュー">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="demoBg" class="demo-bg">カメラ未起動プレビュー<br />（HTTPSのスマホブラウザで外カメラが起動します）</div>
+        <img id="frameOverlay" class="frame-overlay" alt="フォトフレーム" />
+        <img id="mascotRaw" class="mascot-raw" src="./chara.png" alt="なかじぞうさん" />
+        <div id="countdown" class="countdown"></div>
+        <div id="flash" class="flash"></div>
+      </section>
+    </main>
+    <footer class="controls">
+      <div class="frame-tabs" role="tablist">
+        <button class="tab-btn active" data-id="normal" data-label="ノーマル" data-src="" type="button">ノーマル</button>
+        <button class="tab-btn" data-id="wafu" data-label="和風" data-src="./frame_wafu.png" type="button">和風</button>
+        <button class="tab-btn" data-id="yofu" data-label="洋風" data-src="./frame_yofu.png" type="button">洋風</button>
+        <button class="tab-btn" data-id="pop2" data-label="ポップ" data-src="./frame_pop2.png" type="button">ポップ</button>
+        <button class="tab-btn" data-id="tatekanban" data-label="AR立て看板" data-src="./frame_tatekanban.png" type="button">AR立て看板</button>
+      </div>
+      <div class="toggle-row">
+        <button id="mascotToggleBtn" class="btn" type="button">なかじぞうさん：OFF</button>
+        <div class="size-ctrl" aria-label="なかじぞうさんサイズ調整">
+          <button id="mascotSmallerBtn" class="btn icon-btn" type="button" aria-label="小さくする">−</button>
+          <input id="mascotSizeRange" class="size-range" type="range" min="12" max="42" step="1" value="22" aria-label="なかじぞうさんのサイズ" />
+          <button id="mascotBiggerBtn" class="btn icon-btn" type="button" aria-label="大きくする">＋</button>
+        </div>
+        <button id="mascotResetBtn" class="btn" type="button">リセット</button>
+      </div>
+      <div class="action-row">
+        <div class="sub-actions">
+          <button id="timerBtn" class="btn" type="button">3秒タイマー</button>
+          <button id="lensBtn" class="btn active" type="button">超広角：ON</button>
+        </div>
+        <button id="shutterBtn" class="shutter-btn" type="button">撮影</button>
+        <div class="sub-actions right"><button id="switchCamBtn" class="btn" type="button">カメラ切替</button></div>
+      </div>
+    </footer>
   </div>
-  <div id="result">
-    <img id="out" alt="">
-    <div id="hint">画像を長押しして「写真に保存」してください</div>
-    <a id="dl" download="hatachi_nakajima.png"><button>保存</button></a>
-    <button id="back">戻る</button>
+  <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-label="撮影結果">
+    <div class="modal-card">
+      <img id="resultImg" alt="撮影した記念写真" />
+      <div class="save-guide"><strong>iPhoneでの保存方法：</strong><br />下の「写真に保存 / 共有」を押すか、<strong>写真を長押し →「“写真”に追加」</strong>を選んでください。</div>
+      <div class="modal-actions">
+        <button id="shareSaveBtn" class="btn active" type="button">写真に保存 / 共有</button>
+        <button id="retakeBtn" class="btn" type="button">撮り直す</button>
+      </div>
+    </div>
   </div>
-</div>
+  <div id="toast" class="toast"></div>
+  <script>
+    const DEFAULT_MASCOT = { x: 0.74, y: 0.76, w: 0.22 };
+    const state = {
+      id: "normal",
+      label: "ノーマル",
+      src: "",
+      facingMode: "environment",
+      wide: true,
+      useTimer: false,
+      showMascot: false,
+      mascotReady: false,
+      mascot: { ...DEFAULT_MASCOT },
+      capturedDataUrl: "",
+      loadedFrameImg: null
+    };
+    const el = {
+      frameNameLabel: document.getElementById("frameNameLabel"),
+      stage: document.getElementById("stage"),
+      video: document.getElementById("video"),
+      demoBg: document.getElementById("demoBg"),
+      frameOverlay: document.getElementById("frameOverlay"),
+      mascotRaw: document.getElementById("mascotRaw"),
+      mascotToggleBtn: document.getElementById("mascotToggleBtn"),
+      mascotSmallerBtn: document.getElementById("mascotSmallerBtn"),
+      mascotSizeRange: document.getElementById("mascotSizeRange"),
+      mascotBiggerBtn: document.getElementById("mascotBiggerBtn"),
+      mascotResetBtn: document.getElementById("mascotResetBtn"),
+      countdown: document.getElementById("countdown"),
+      flash: document.getElementById("flash"),
+      timerBtn: document.getElementById("timerBtn"),
+      lensBtn: document.getElementById("lensBtn"),
+      switchCamBtn: document.getElementById("switchCamBtn"),
+      shutterBtn: document.getElementById("shutterBtn"),
+      resultModal: document.getElementById("resultModal"),
+      resultImg: document.getElementById("resultImg"),
+      shareSaveBtn: document.getElementById("shareSaveBtn"),
+      retakeBtn: document.getElementById("retakeBtn"),
+      toast: document.getElementById("toast")
+    };
+    let currentStream = null;
+    let dragInfo = null;
+    let camSeq = 0;
 
-<script>
-// ---------- 枠の自動生成 ----------
-(function(){
-  const W=1080,H=1920,cv=document.createElement('canvas');
-  cv.width=W;cv.height=H;
-  const g=cv.getContext('2d');
-  const grad=g.createLinearGradient(0,0,W,H);
-  grad.addColorStop(0,'#e60050');grad.addColorStop(.5,'#f5b700');grad.addColorStop(1,'#e60050');
-  g.strokeStyle=grad;g.lineWidth=36;g.strokeRect(18,18,W-36,H-36);
-  g.lineWidth=4;g.strokeStyle='#fff';g.strokeRect(50,50,W-100,H-100);
-  const ff='"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
-  g.textAlign='center';g.fillStyle='#fff';
-  g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=12;
-  g.font='bold 110px '+ff;g.fillText('二十歳の祝い',W/2,230);
-  g.font='bold 64px '+ff;g.fillText('おめでとう',W/2,320);
-  g.font='bold 84px '+ff;g.fillText('二十歳を祝う会',W/2,H-330);
-  g.font='bold 56px '+ff;g.fillText('令和9年1月9日(土)',W/2,H-240);
-  g.font='bold 48px '+ff;g.fillText('中島村生涯学習センター 輝ら里',W/2,H-170);
-  g.font='bold 40px '+ff;g.fillText('中島村',W/2,H-110);
-  document.getElementById('frame').src=cv.toDataURL('image/png');
-})();
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2000);
+    }
 
-// ---------- カメラ ----------
-const $=id=>document.getElementById(id);
-const v=$('v'),msg=$('msg'),stage=$('stage'),c=$('chara'),frame=$('frame');
-let facing='user',stream=null;
+    function applyMascotPos() {
+      el.mascotRaw.style.left = `${state.mascot.x * 100}%`;
+      el.mascotRaw.style.top = `${state.mascot.y * 100}%`;
+      el.mascotRaw.style.width = `${state.mascot.w * 100}%`;
+    }
 
-async function start(){
-  if(stream) stream.getTracks().forEach(t=>t.stop());
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    msg.textContent='このブラウザではカメラを使えません。SafariまたはChromeで開いてください。';
-    return;
-  }
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
-    v.srcObject=stream;
-    v.style.transform=facing==='user'?'scaleX(-1)':'none';
-    msg.style.display='none';
-  }catch(e){
-    msg.style.display='block';
-    msg.textContent='カメラを使えません。ブラウザの設定で許可してください。';
-  }
-}
-$('flip').onclick=()=>{facing=facing==='user'?'environment':'user';start();};
+    function setMascotWidth(pct) {
+      const clamped = Math.min(Math.max(Number(pct), 12), 42);
+      state.mascot.w = clamped / 100;
+      el.mascotSizeRange.value = String(Math.round(clamped));
+      applyMascotPos();
+    }
 
-// ---------- キャラクターのドラッグ・ピンチ ----------
-let x=0,y=0,s=1,pts={},d0=0,s0=1;
-function apply(){c.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
-c.addEventListener('pointerdown',e=>{
-  c.setPointerCapture(e.pointerId);
-  pts[e.pointerId]=[e.clientX,e.clientY];
-  if(Object.keys(pts).length==2){
-    const p=Object.values(pts);
-    d0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=s;
-  }
-});
-c.addEventListener('pointermove',e=>{
-  if(!pts[e.pointerId])return;
-  const n=Object.keys(pts).length;
-  if(n==1){x+=e.clientX-pts[e.pointerId][0];y+=e.clientY-pts[e.pointerId][1];}
-  pts[e.pointerId]=[e.clientX,e.clientY];
-  if(n==2){
-    const p=Object.values(pts);
-    s=Math.max(.3,Math.min(3,s0*Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])/d0));
-  }
-  apply();
-});
-['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,e=>{delete pts[e.pointerId];}));
+    function updateMascotUI() {
+      el.mascotToggleBtn.textContent = state.showMascot ? "なかじぞうさん：ON" : "なかじぞうさん：OFF";
+      el.mascotToggleBtn.classList.toggle("mascot-on", state.showMascot);
+      el.mascotRaw.classList.toggle("show", state.showMascot && state.mascotReady);
+      applyMascotPos();
+    }
 
-// ---------- 撮影 ----------
-$('shot').onclick=()=>{
-  if(!v.videoWidth){return;}
-  const W=stage.clientWidth,H=stage.clientHeight,k=2;
-  const cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;
-  const g=cv.getContext('2d');g.scale(k,k);
-  const vw=v.videoWidth,vh=v.videoHeight,r=Math.max(W/vw,H/vh),dw=vw*r,dh=vh*r;
-  g.save();
-  if(facing==='user'){g.translate(W,0);g.scale(-1,1);}
-  g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
-  g.restore();
-  const fw=frame.naturalWidth,fh=frame.naturalHeight,fr=Math.max(W/fw,H/fh);
-  g.drawImage(frame,(W-fw*fr)/2,(H-fh*fr)/2,fw*fr,fh*fr);
-  const b=c.getBoundingClientRect(),sb=stage.getBoundingClientRect();
-  g.drawImage(c,b.left-sb.left,b.top-sb.top,b.width,b.height);
-  const url=cv.toDataURL('image/png');
-  $('out').src=url;$('dl').href=url;$('result').style.display='flex';
-};
-$('back').onclick=()=>{$('result').style.display='none';};
+    el.mascotRaw.addEventListener("load", () => { state.mascotReady = true; updateMascotUI(); });
+    el.mascotRaw.addEventListener("error", () => {
+      if (el.mascotRaw.src.includes("chara.png")) el.mascotRaw.src = "./両手を広げる.jpg";
+      else { state.mascotReady = false; updateMascotUI(); }
+    });
 
-start();
-</script>
+    el.mascotToggleBtn.addEventListener("click", () => {
+      state.showMascot = !state.showMascot;
+      updateMascotUI();
+      showToast(state.showMascot ? "ドラッグで移動、スライダーでサイズ調整できます" : "なかじぞうさんを非表示にしました");
+    });
+
+    el.mascotSizeRange.addEventListener("input", (e) => setMascotWidth(e.target.value));
+    el.mascotSmallerBtn.addEventListener("click", () => setMascotWidth(state.mascot.w * 100 - 3));
+    el.mascotBiggerBtn.addEventListener("click", () => setMascotWidth(state.mascot.w * 100 + 3));
+
+    el.mascotResetBtn.addEventListener("click", () => {
+      state.mascot = { ...DEFAULT_MASCOT };
+      el.mascotSizeRange.value = String(Math.round(DEFAULT_MASCOT.w * 100));
+      applyMascotPos();
+      showToast("なかじぞうさんの位置とサイズをリセットしました");
+    });
+
+    el.mascotRaw.addEventListener("pointerdown", (e) => {
+      if (!state.showMascot || !state.mascotReady) return;
+      const rect = el.stage.getBoundingClientRect();
+      const mRect = el.mascotRaw.getBoundingClientRect();
+      dragInfo = {
+        pointerId: e.pointerId,
+        offsetX: e.clientX - mRect.left,
+        offsetY: e.clientY - mRect.top,
+        stageRect: rect,
+        mW: mRect.width,
+        mH: mRect.height
+      };
+      el.mascotRaw.setPointerCapture(e.pointerId);
+      el.mascotRaw.classList.add("dragging");
+      e.preventDefault();
+    });
+
+    el.mascotRaw.addEventListener("pointermove", (e) => {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+      const { stageRect, offsetX, offsetY, mW, mH } = dragInfo;
+      const nx = Math.min(Math.max(e.clientX - stageRect.left - offsetX, 0), Math.max(stageRect.width - mW, 0));
+      const ny = Math.min(Math.max(e.clientY - stageRect.top - offsetY, 0), Math.max(stageRect.height - mH, 0));
+      state.mascot.x = nx / stageRect.width;
+      state.mascot.y = ny / stageRect.height;
+      applyMascotPos();
+    });
+
+    const endDrag = (e) => {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+      dragInfo = null;
+      el.mascotRaw.classList.remove("dragging");
+    };
+    el.mascotRaw.addEventListener("pointerup", endDrag);
+    el.mascotRaw.addEventListener("pointercancel", endDrag);
+
+    function loadFrame(id, label, src) {
+      state.id = id;
+      state.label = label;
+      state.src = src;
+      state.loadedFrameImg = null;
+      el.frameNameLabel.textContent = label;
+      el.frameOverlay.style.display = "none";
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        if (state.id !== id) return;
+        state.loadedFrameImg = img;
+        el.frameOverlay.src = src;
+        el.frameOverlay.style.display = "block";
+      };
+      img.onerror = () => {
+        if (state.id !== id) return;
+        showToast("フレーム画像が見つかりません：" + src);
+      };
+      img.src = src;
+    }
+
+    /* ---------- カメラ ---------- */
+    const gum = (video) => navigator.mediaDevices.getUserMedia({ video, audio: false });
+    const stopStream = (s) => { if (s) s.getTracks().forEach((t) => t.stop()); };
+    // 4:3 はセンサー全域を使うため 16:9 より画角が広い
+    const BASE_SIZE = { width: { ideal: 1920 }, height: { ideal: 1440 } };
+
+    // 許可後でないとラベルが空のため、必ずストリーム取得後に呼ぶ
+    async function pickBackLensId(wantWide) {
+      try {
+        const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+        const back = devs.filter((d) =>
+          /back|rear|environment|背面/i.test(d.label) && !/front|user|前面/i.test(d.label));
+        if (wantWide) {
+          const ultra = back.find((d) => /ultra|0\.5|超広角/i.test(d.label));
+          return ultra ? ultra.deviceId : null;
+        }
+        const std = back.find((d) => !/ultra|dual|triple|telephoto|望遠/i.test(d.label));
+        return std ? std.deviceId : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // 対応端末のみ。広角ON=最小ズーム、OFF=1倍（最小が1未満でも1に揃える）
+    async function applyZoom(track, wantWide) {
+      try {
+        if (!track || !track.getCapabilities) return;
+        const z = track.getCapabilities().zoom;
+        if (!z || typeof z.min !== "number") return;
+        const target = wantWide ? z.min : Math.min(Math.max(1, z.min), z.max);
+        await track.applyConstraints({ advanced: [{ zoom: target }] });
+      } catch (_) {}
+    }
+
+    function updateLensUI() {
+      el.lensBtn.hidden = state.facingMode !== "environment";
+      el.lensBtn.textContent = state.wide ? "超広角：ON" : "超広角：OFF";
+      el.lensBtn.classList.toggle("active", state.wide);
+    }
+
+    async function startCamera() {
+      const seq = ++camSeq;
+      stopStream(currentStream);
+      currentStream = null;
+      updateLensUI();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        el.demoBg.style.display = "flex";
+        return;
+      }
+
+      let stream = null;
+      const attempts = [
+        { ...BASE_SIZE, facingMode: { ideal: state.facingMode } },
+        { facingMode: { ideal: state.facingMode } },
+        true
+      ];
+      for (const c of attempts) {
+        try { stream = await gum(c); break; } catch (_) {}
+      }
+      if (seq !== camSeq) { stopStream(stream); return; }
+      if (!stream) { el.demoBg.style.display = "flex"; return; }
+
+      // 外カメラのみ：許可後にレンズを選び直す
+      if (state.facingMode === "environment") {
+        const id = await pickBackLensId(state.wide);
+        const curId = stream.getVideoTracks()[0].getSettings().deviceId;
+        if (seq !== camSeq) { stopStream(stream); return; }
+        if (id && id !== curId) {
+          try {
+            const s2 = await gum({ ...BASE_SIZE, deviceId: { exact: id } });
+            if (seq !== camSeq) { stopStream(s2); stopStream(stream); return; }
+            stopStream(stream);
+            stream = s2;
+          } catch (_) {}
+        }
+      }
+
+      currentStream = stream;
+      await applyZoom(stream.getVideoTracks()[0], state.wide);
+      if (seq !== camSeq) return;
+      el.video.srcObject = stream;
+      el.video.classList.toggle("mirrored", state.facingMode === "user");
+      el.demoBg.style.display = "none";
+    }
+
+    function capturePhoto() {
+      const W = 720, H = 1280;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#090b10";
+      ctx.fillRect(0, 0, W, H);
+
+      if (currentStream && el.video.readyState >= 2 && el.video.videoWidth) {
+        const vw = el.video.videoWidth, vh = el.video.videoHeight;
+        const scale = Math.min(W / vw, H / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        const dx = (W - dw) / 2;
+        const dy = (H - dh) / 2;
+
+        ctx.save();
+        if (state.facingMode === "user") {
+          ctx.translate(W, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(el.video, dx, dy, dw, dh);
+        ctx.restore();
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#222630"); grad.addColorStop(1, "#090b10");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      }
+
+      if (state.loadedFrameImg) ctx.drawImage(state.loadedFrameImg, 0, 0, W, H);
+
+      if (state.showMascot && state.mascotReady && el.mascotRaw.naturalWidth) {
+        const mw = W * state.mascot.w;
+        const mh = (el.mascotRaw.naturalHeight / el.mascotRaw.naturalWidth) * mw;
+        ctx.drawImage(el.mascotRaw, W * state.mascot.x, H * state.mascot.y, mw, mh);
+      }
+
+      el.flash.classList.add("active");
+      setTimeout(() => el.flash.classList.remove("active"), 180);
+      state.capturedDataUrl = canvas.toDataURL("image/png");
+      el.resultImg.src = state.capturedDataUrl;
+      el.resultModal.classList.add("show");
+    }
+
+    let shooting = false;
+    async function runShutter() {
+      if (shooting) return;
+      shooting = true;
+      try {
+        if (state.useTimer) {
+          for (let n = 3; n >= 1; n--) {
+            el.countdown.textContent = String(n);
+            el.countdown.classList.add("show");
+            await new Promise((r) => setTimeout(r, 750));
+          }
+          el.countdown.classList.remove("show");
+        }
+        capturePhoto();
+      } finally {
+        shooting = false;
+      }
+    }
+
+    async function saveOrSharePhoto() {
+      if (!state.capturedDataUrl) return;
+      try {
+        const res = await fetch(state.capturedDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `kirari-20th-${state.id}.png`, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "二十歳を祝う会 記念写真" });
+          showToast("共有シートを開きました");
+          return;
+        }
+      } catch (_) {}
+      const a = document.createElement("a");
+      a.href = state.capturedDataUrl;
+      a.download = `kirari-20th-${state.id}.png`;
+      a.click();
+      showToast("画像を長押しして「写真に追加」もできます");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadFrame(btn.dataset.id, btn.dataset.label, btn.dataset.src);
+      })
+    );
+    el.timerBtn.addEventListener("click", () => {
+      state.useTimer = !state.useTimer;
+      el.timerBtn.classList.toggle("active", state.useTimer);
+    });
+    el.lensBtn.addEventListener("click", () => {
+      state.wide = !state.wide;
+      showToast(state.wide ? "超広角（対応端末のみ）" : "標準 1倍");
+      startCamera();
+    });
+    el.switchCamBtn.addEventListener("click", () => {
+      state.facingMode = state.facingMode === "user" ? "environment" : "user";
+      startCamera();
+    });
+    el.shutterBtn.addEventListener("click", runShutter);
+    el.shareSaveBtn.addEventListener("click", saveOrSharePhoto);
+    el.retakeBtn.addEventListener("click", () => el.resultModal.classList.remove("show"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && (!currentStream || !currentStream.active)) startCamera();
+    });
+
+    applyMascotPos();
+    loadFrame(state.id, state.label, state.src);
+    startCamera();
+  </script>
 </body>
 </html>
