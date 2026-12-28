@@ -18,15 +18,16 @@
     .app { position: relative; width: 100%; height: 100dvh; max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; background: #090b10; overflow: hidden; }
     .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; }
     .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 2px; }
-    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 168px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #181c24; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65); }
+    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 182px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #181c24; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65); }
     video, .demo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     video.mirrored { transform: scaleX(-1); }
     .demo-bg { background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.25), transparent 45%), radial-gradient(circle at 75% 70%, rgba(229, 193, 88, 0.22), transparent 45%), linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.72); font-size: 13px; text-align: center; padding: 24px; }
     .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 12; display: none; }
+    /* なかじぞうさんは無改変のオリジナル画像をそのまま表示（ON/OFF・ドラッグ・サイズ変更対応） */
     .mascot-raw {
       position: absolute;
       left: 74%;
-      top: 78%;
+      top: 76%;
       width: 22%;
       height: auto;
       object-fit: contain;
@@ -46,11 +47,14 @@
     .controls { position: relative; z-index: 30; padding: 7px 8px 10px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
     .frame-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .frame-tabs::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 0 0 auto; padding: 6px 9px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn { flex: 0 0 auto; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .tab-btn.active { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #e5c158; color: #fff; }
-    .toggle-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .toggle-row { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .size-ctrl { display: flex; align-items: center; gap: 4px; }
+    .size-range { width: 88px; accent-color: #d97706; }
     .action-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
     .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn.icon-btn { padding: 4px 9px; font-size: 13px; line-height: 1.2; }
     .btn.active { background: var(--accent); border-color: rgba(253, 164, 175, 0.75); color: #fff; }
     .btn.mascot-on { background: #d97706; border-color: #fde68a; color: #fff; }
     .shutter-btn { width: 60px; height: 60px; border-radius: 50%; border: 3.5px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(190, 18, 60, 0.45); }
@@ -63,7 +67,7 @@
     .save-guide { padding: 10px 12px; border-radius: 12px; background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.45); font-size: 12px; line-height: 1.55; color: #fef3c7; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; text-align: center; }
-    .toast { position: fixed; left: 50%; bottom: 164px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
+    .toast { position: fixed; left: 50%; bottom: 176px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -93,6 +97,11 @@
       </div>
       <div class="toggle-row">
         <button id="mascotToggleBtn" class="btn" type="button">なかじぞうさん：OFF</button>
+        <div class="size-ctrl" aria-label="なかじぞうさんサイズ調整">
+          <button id="mascotSmallerBtn" class="btn icon-btn" type="button" aria-label="小さくする">−</button>
+          <input id="mascotSizeRange" class="size-range" type="range" min="12" max="42" step="1" value="22" aria-label="なかじぞうさんのサイズ" />
+          <button id="mascotBiggerBtn" class="btn icon-btn" type="button" aria-label="大きくする">＋</button>
+        </div>
         <button id="mascotResetBtn" class="btn" type="button">位置リセット</button>
       </div>
       <div class="action-row">
@@ -135,6 +144,9 @@
       frameOverlay: document.getElementById("frameOverlay"),
       mascotRaw: document.getElementById("mascotRaw"),
       mascotToggleBtn: document.getElementById("mascotToggleBtn"),
+      mascotSmallerBtn: document.getElementById("mascotSmallerBtn"),
+      mascotSizeRange: document.getElementById("mascotSizeRange"),
+      mascotBiggerBtn: document.getElementById("mascotBiggerBtn"),
       mascotResetBtn: document.getElementById("mascotResetBtn"),
       countdown: document.getElementById("countdown"),
       flash: document.getElementById("flash"),
@@ -163,6 +175,13 @@
       el.mascotRaw.style.width = `${state.mascot.w * 100}%`;
     }
 
+    function setMascotWidth(pct) {
+      const clamped = Math.min(Math.max(Number(pct), 12), 42);
+      state.mascot.w = clamped / 100;
+      el.mascotSizeRange.value = String(Math.round(clamped));
+      applyMascotPos();
+    }
+
     function updateMascotUI() {
       el.mascotToggleBtn.textContent = state.showMascot ? "なかじぞうさん：ON" : "なかじぞうさん：OFF";
       el.mascotToggleBtn.classList.toggle("mascot-on", state.showMascot);
@@ -179,13 +198,18 @@
     el.mascotToggleBtn.addEventListener("click", () => {
       state.showMascot = !state.showMascot;
       updateMascotUI();
-      showToast(state.showMascot ? "ドラッグで好きな位置に動かせます" : "なかじぞうさんを非表示にしました");
+      showToast(state.showMascot ? "ドラッグで移動、スライダーでサイズ調整できます" : "なかじぞうさんを非表示にしました");
     });
+
+    el.mascotSizeRange.addEventListener("input", (e) => setMascotWidth(e.target.value));
+    el.mascotSmallerBtn.addEventListener("click", () => setMascotWidth(state.mascot.w * 100 - 3));
+    el.mascotBiggerBtn.addEventListener("click", () => setMascotWidth(state.mascot.w * 100 + 3));
 
     el.mascotResetBtn.addEventListener("click", () => {
       state.mascot = { ...DEFAULT_MASCOT };
+      el.mascotSizeRange.value = String(Math.round(DEFAULT_MASCOT.w * 100));
       applyMascotPos();
-      showToast("なかじぞうさんの位置をリセットしました");
+      showToast("なかじぞうさんの位置とサイズをリセットしました");
     });
 
     el.mascotRaw.addEventListener("pointerdown", (e) => {
