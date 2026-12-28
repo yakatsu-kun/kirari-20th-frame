@@ -8,17 +8,17 @@
     :root {
       --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
       --bg: #0c0e13;
-      --panel: rgba(14, 17, 24, 0.94);
-      --line: rgba(255, 255, 255, 0.16);
+      --panel: rgba(14, 17, 24, 0.92);
+      --line: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --accent: #be123c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: var(--jp-font); }
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
-    .app { position: relative; width: 100%; height: 100dvh; max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; background: #090b10; overflow: hidden; }
-    .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; }
-    .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 2px; }
-    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 182px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #181c24; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65); }
+    .app { position: relative; width: 100%; height: 100dvh; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; background: #090b10; overflow: hidden; }
+    .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 122px); aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: #181c24; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
     video, .demo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     video.mirrored { transform: scaleX(-1); }
     .demo-bg { background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.25), transparent 45%), radial-gradient(circle at 75% 70%, rgba(229, 193, 88, 0.22), transparent 45%), linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.72); font-size: 13px; text-align: center; padding: 24px; }
@@ -44,20 +44,21 @@
     .countdown.show { display: flex; }
     .flash { position: absolute; inset: 0; z-index: 25; background: #fff; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out; }
     .flash.active { opacity: 0.92; }
-    .controls { position: relative; z-index: 30; padding: 7px 8px 10px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+    .controls { position: relative; z-index: 30; padding: 4px 6px 6px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
     .frame-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .frame-tabs::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 0 0 auto; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn { flex: 0 0 auto; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .tab-btn.active { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #e5c158; color: #fff; }
-    .toggle-row { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; }
-    .size-ctrl { display: flex; align-items: center; gap: 4px; }
-    .size-range { width: 88px; accent-color: #d97706; }
-    .action-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
-    .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .btn.icon-btn { padding: 4px 9px; font-size: 13px; line-height: 1.2; }
+    .toggle-row { display: flex; align-items: center; gap: 4px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .toggle-row::-webkit-scrollbar { display: none; }
+    .size-ctrl { display: flex; align-items: center; gap: 3px; }
+    .size-range { width: 72px; accent-color: #d97706; }
+    .action-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn.icon-btn { padding: 3px 7px; font-size: 12px; line-height: 1.1; }
     .btn.active { background: var(--accent); border-color: rgba(253, 164, 175, 0.75); color: #fff; }
     .btn.mascot-on { background: #d97706; border-color: #fde68a; color: #fff; }
-    .shutter-btn { width: 60px; height: 60px; border-radius: 50%; border: 3.5px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(190, 18, 60, 0.45); }
+    .shutter-btn { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.45); }
     .sub-actions { display: flex; gap: 6px; justify-content: flex-start; }
     .sub-actions.right { justify-content: flex-end; }
     .modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.85); }
@@ -67,7 +68,7 @@
     .save-guide { padding: 10px 12px; border-radius: 12px; background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.45); font-size: 12px; line-height: 1.55; color: #fef3c7; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; text-align: center; }
-    .toast { position: fixed; left: 50%; bottom: 176px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
+    .toast { position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -102,7 +103,7 @@
           <input id="mascotSizeRange" class="size-range" type="range" min="12" max="42" step="1" value="22" aria-label="なかじぞうさんのサイズ" />
           <button id="mascotBiggerBtn" class="btn icon-btn" type="button" aria-label="大きくする">＋</button>
         </div>
-        <button id="mascotResetBtn" class="btn" type="button">位置リセット</button>
+        <button id="mascotResetBtn" class="btn" type="button">リセット</button>
       </div>
       <div class="action-row">
         <div class="sub-actions"><button id="timerBtn" class="btn" type="button">3秒タイマー</button></div>
