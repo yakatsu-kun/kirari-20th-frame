@@ -23,21 +23,7 @@
     video.mirrored { transform: scaleX(-1); }
     .demo-bg { background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.25), transparent 45%), radial-gradient(circle at 75% 70%, rgba(229, 193, 88, 0.22), transparent 45%), linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.72); font-size: 13px; text-align: center; padding: 24px; }
     .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 12; display: none; }
-    /* なかじぞうさんは無改変のオリジナル画像をそのまま表示（ON/OFF・ドラッグ・サイズ変更対応） */
-    .mascot-raw {
-      position: absolute;
-      left: 74%;
-      top: 76%;
-      width: 22%;
-      height: auto;
-      object-fit: contain;
-      z-index: 16;
-      display: none;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
-    }
+    .mascot-raw { position: absolute; left: 74%; top: 76%; width: 22%; height: auto; object-fit: contain; z-index: 16; display: none; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
     .mascot-raw.show { display: block; }
     .mascot-raw.dragging { cursor: grabbing; outline: 2px dashed rgba(253, 230, 138, 0.9); border-radius: 10px; }
     .countdown { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; font-size: 88px; font-weight: 900; color: #fff; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65); background: rgba(0, 0, 0, 0.28); }
@@ -58,6 +44,7 @@
     .btn.icon-btn { padding: 3px 7px; font-size: 12px; line-height: 1.1; }
     .btn.active { background: var(--accent); border-color: rgba(253, 164, 175, 0.75); color: #fff; }
     .btn.mascot-on { background: #d97706; border-color: #fde68a; color: #fff; }
+    .btn[hidden] { display: none; }
     .shutter-btn { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.45); }
     .sub-actions { display: flex; gap: 6px; justify-content: flex-start; }
     .sub-actions.right { justify-content: flex-end; }
@@ -106,7 +93,10 @@
         <button id="mascotResetBtn" class="btn" type="button">リセット</button>
       </div>
       <div class="action-row">
-        <div class="sub-actions"><button id="timerBtn" class="btn" type="button">3秒タイマー</button></div>
+        <div class="sub-actions">
+          <button id="timerBtn" class="btn" type="button">3秒タイマー</button>
+          <button id="lensBtn" class="btn active" type="button">超広角：ON</button>
+        </div>
         <button id="shutterBtn" class="shutter-btn" type="button">撮影</button>
         <div class="sub-actions right"><button id="switchCamBtn" class="btn" type="button">カメラ切替</button></div>
       </div>
@@ -130,6 +120,7 @@
       label: "ノーマル",
       src: "",
       facingMode: "environment",
+      wide: true,
       useTimer: false,
       showMascot: false,
       mascotReady: false,
@@ -152,6 +143,7 @@
       countdown: document.getElementById("countdown"),
       flash: document.getElementById("flash"),
       timerBtn: document.getElementById("timerBtn"),
+      lensBtn: document.getElementById("lensBtn"),
       switchCamBtn: document.getElementById("switchCamBtn"),
       shutterBtn: document.getElementById("shutterBtn"),
       resultModal: document.getElementById("resultModal"),
@@ -162,6 +154,7 @@
     };
     let currentStream = null;
     let dragInfo = null;
+    let camSeq = 0;
 
     function showToast(msg) {
       el.toast.textContent = msg;
@@ -270,60 +263,89 @@
       img.src = src;
     }
 
-    async function findWideDeviceId(facingMode) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return null;
+    /* ---------- カメラ ---------- */
+    const gum = (video) => navigator.mediaDevices.getUserMedia({ video, audio: false });
+    const stopStream = (s) => { if (s) s.getTracks().forEach((t) => t.stop()); };
+    // 4:3 はセンサー全域を使うため 16:9 より画角が広い
+    const BASE_SIZE = { width: { ideal: 1920 }, height: { ideal: 1440 } };
+
+    // 許可後でないとラベルが空のため、必ずストリーム取得後に呼ぶ
+    async function pickBackLensId(wantWide) {
       try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const videos = devices.filter((d) => d.kind === "videoinput");
-        if (facingMode !== "environment") return null;
-        const wide = videos.find((d) => /ultra|wide|0\.5|広角|back.*2/i.test(d.label || ""));
-        return wide ? wide.deviceId : null;
+        const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+        const back = devs.filter((d) =>
+          /back|rear|environment|背面/i.test(d.label) && !/front|user|前面/i.test(d.label));
+        if (wantWide) {
+          const ultra = back.find((d) => /ultra|0\.5|超広角/i.test(d.label));
+          return ultra ? ultra.deviceId : null;
+        }
+        const std = back.find((d) => !/ultra|dual|triple|telephoto|望遠/i.test(d.label));
+        return std ? std.deviceId : null;
       } catch (_) {
         return null;
       }
     }
 
-    async function applyWideZoomIfSupported(track) {
-      if (!track || typeof track.getCapabilities !== "function" || typeof track.applyConstraints !== "function") return;
+    // 対応端末のみ。広角ON=最小ズーム、OFF=1倍（最小が1未満でも1に揃える）
+    async function applyZoom(track, wantWide) {
       try {
-        const caps = track.getCapabilities();
-        if (caps.zoom && typeof caps.zoom.min === "number") {
-          await track.applyConstraints({ advanced: [{ zoom: caps.zoom.min }] });
-        }
+        if (!track || !track.getCapabilities) return;
+        const z = track.getCapabilities().zoom;
+        if (!z || typeof z.min !== "number") return;
+        const target = wantWide ? z.min : Math.min(Math.max(1, z.min), z.max);
+        await track.applyConstraints({ advanced: [{ zoom: target }] });
       } catch (_) {}
     }
 
+    function updateLensUI() {
+      el.lensBtn.hidden = state.facingMode !== "environment";
+      el.lensBtn.textContent = state.wide ? "超広角：ON" : "超広角：OFF";
+      el.lensBtn.classList.toggle("active", state.wide);
+    }
+
     async function startCamera() {
-      if (currentStream) currentStream.getTracks().forEach((t) => t.stop());
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      const seq = ++camSeq;
+      stopStream(currentStream);
+      currentStream = null;
+      updateLensUI();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        el.demoBg.style.display = "flex";
+        return;
+      }
 
-      const wideDeviceId = await findWideDeviceId(state.facingMode);
-      const videoConstraints = wideDeviceId
-        ? { deviceId: { exact: wideDeviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-        : { facingMode: { ideal: state.facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } };
+      let stream = null;
+      const attempts = [
+        { ...BASE_SIZE, facingMode: { ideal: state.facingMode } },
+        { facingMode: { ideal: state.facingMode } },
+        true
+      ];
+      for (const c of attempts) {
+        try { stream = await gum(c); break; } catch (_) {}
+      }
+      if (seq !== camSeq) { stopStream(stream); return; }
+      if (!stream) { el.demoBg.style.display = "flex"; return; }
 
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
-        currentStream = stream;
-        const track = stream.getVideoTracks()[0];
-        await applyWideZoomIfSupported(track);
-        el.video.srcObject = stream;
-        el.video.classList.toggle("mirrored", state.facingMode === "user");
-        el.demoBg.style.display = "none";
-      } catch (_) {
-        try {
-          const fallback = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: state.facingMode },
-            audio: false
-          });
-          currentStream = fallback;
-          el.video.srcObject = fallback;
-          el.video.classList.toggle("mirrored", state.facingMode === "user");
-          el.demoBg.style.display = "none";
-        } catch (__) {
-          el.demoBg.style.display = "flex";
+      // 外カメラのみ：許可後にレンズを選び直す
+      if (state.facingMode === "environment") {
+        const id = await pickBackLensId(state.wide);
+        const curId = stream.getVideoTracks()[0].getSettings().deviceId;
+        if (seq !== camSeq) { stopStream(stream); return; }
+        if (id && id !== curId) {
+          try {
+            const s2 = await gum({ ...BASE_SIZE, deviceId: { exact: id } });
+            if (seq !== camSeq) { stopStream(s2); stopStream(stream); return; }
+            stopStream(stream);
+            stream = s2;
+          } catch (_) {}
         }
       }
+
+      currentStream = stream;
+      await applyZoom(stream.getVideoTracks()[0], state.wide);
+      if (seq !== camSeq) return;
+      el.video.srcObject = stream;
+      el.video.classList.toggle("mirrored", state.facingMode === "user");
+      el.demoBg.style.display = "none";
     }
 
     function capturePhoto() {
@@ -335,9 +357,8 @@
       ctx.fillStyle = "#090b10";
       ctx.fillRect(0, 0, W, H);
 
-      if (currentStream && el.video.readyState >= 2) {
+      if (currentStream && el.video.readyState >= 2 && el.video.videoWidth) {
         const vw = el.video.videoWidth, vh = el.video.videoHeight;
-        // 拡大クロップせず、1〜3人が入るよう枠内に等倍フィット描画
         const scale = Math.min(W / vw, H / vh);
         const dw = vw * scale;
         const dh = vh * scale;
@@ -348,10 +369,8 @@
         if (state.facingMode === "user") {
           ctx.translate(W, 0);
           ctx.scale(-1, 1);
-          ctx.drawImage(el.video, W - dx - dw, dy, dw, dh);
-        } else {
-          ctx.drawImage(el.video, dx, dy, dw, dh);
         }
+        ctx.drawImage(el.video, dx, dy, dw, dh);
         ctx.restore();
       } else {
         const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -374,15 +393,23 @@
       el.resultModal.classList.add("show");
     }
 
+    let shooting = false;
     async function runShutter() {
-      if (!state.useTimer) { capturePhoto(); return; }
-      for (let n = 3; n >= 1; n--) {
-        el.countdown.textContent = String(n);
-        el.countdown.classList.add("show");
-        await new Promise((r) => setTimeout(r, 750));
+      if (shooting) return;
+      shooting = true;
+      try {
+        if (state.useTimer) {
+          for (let n = 3; n >= 1; n--) {
+            el.countdown.textContent = String(n);
+            el.countdown.classList.add("show");
+            await new Promise((r) => setTimeout(r, 750));
+          }
+          el.countdown.classList.remove("show");
+        }
+        capturePhoto();
+      } finally {
+        shooting = false;
       }
-      el.countdown.classList.remove("show");
-      capturePhoto();
     }
 
     async function saveOrSharePhoto() {
@@ -415,6 +442,11 @@
       state.useTimer = !state.useTimer;
       el.timerBtn.classList.toggle("active", state.useTimer);
     });
+    el.lensBtn.addEventListener("click", () => {
+      state.wide = !state.wide;
+      showToast(state.wide ? "超広角（対応端末のみ）" : "標準 1倍");
+      startCamera();
+    });
     el.switchCamBtn.addEventListener("click", () => {
       state.facingMode = state.facingMode === "user" ? "environment" : "user";
       startCamera();
@@ -422,6 +454,9 @@
     el.shutterBtn.addEventListener("click", runShutter);
     el.shareSaveBtn.addEventListener("click", saveOrSharePhoto);
     el.retakeBtn.addEventListener("click", () => el.resultModal.classList.remove("show"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && (!currentStream || !currentStream.active)) startCamera();
+    });
 
     applyMascotPos();
     loadFrame(state.id, state.label, state.src);
