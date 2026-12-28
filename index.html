@@ -16,30 +16,44 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: var(--jp-font); }
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
     .app { position: relative; width: 100%; height: 100dvh; max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; background: #090b10; overflow: hidden; }
-    .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; }
-    .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px; }
-    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 178px); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #181c24; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65); }
+    .topbar { position: relative; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 2px; }
+    .stage { position: relative; width: 100%; height: 100%; max-height: calc(100dvh - 168px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #181c24; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65); }
     video, .demo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     video.mirrored { transform: scaleX(-1); }
     .demo-bg { background: radial-gradient(circle at 30% 25%, rgba(225, 29, 72, 0.25), transparent 45%), radial-gradient(circle at 75% 70%, rgba(229, 193, 88, 0.22), transparent 45%), linear-gradient(165deg, #222630 0%, #12151c 65%, #090b10 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.72); font-size: 13px; text-align: center; padding: 24px; }
     .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 12; display: none; }
-    /* なかじぞうさんは無改変のオリジナル画像をそのまま表示（出没ボタンON/OFF対応） */
-    .mascot-raw { position: absolute; right: 12px; bottom: 16px; width: 88px; height: auto; object-fit: contain; pointer-events: none; z-index: 14; display: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); }
+    .mascot-raw {
+      position: absolute;
+      left: 74%;
+      top: 78%;
+      width: 22%;
+      height: auto;
+      object-fit: contain;
+      z-index: 16;
+      display: none;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    }
     .mascot-raw.show { display: block; }
+    .mascot-raw.dragging { cursor: grabbing; outline: 2px dashed rgba(253, 230, 138, 0.9); border-radius: 10px; }
     .countdown { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; font-size: 88px; font-weight: 900; color: #fff; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65); background: rgba(0, 0, 0, 0.28); }
     .countdown.show { display: flex; }
     .flash { position: absolute; inset: 0; z-index: 25; background: #fff; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out; }
     .flash.active { opacity: 0.92; }
-    .controls { position: relative; z-index: 30; padding: 8px 10px 12px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-    .frame-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .tab-btn { padding: 7px 2px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .controls { position: relative; z-index: 30; padding: 7px 8px 10px; background: var(--panel); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+    .frame-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .frame-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; padding: 6px 9px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: #e2e8f0; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .tab-btn.active { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #e5c158; color: #fff; }
-    .toggle-row { display: flex; gap: 6px; justify-content: center; }
+    .toggle-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
     .action-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
-    .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn.active { background: var(--accent); border-color: rgba(253, 164, 175, 0.75); color: #fff; }
     .btn.mascot-on { background: #d97706; border-color: #fde68a; color: #fff; }
-    .shutter-btn { width: 64px; height: 64px; border-radius: 50%; border: 3.5px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(190, 18, 60, 0.45); }
+    .shutter-btn { width: 60px; height: 60px; border-radius: 50%; border: 3.5px solid #fff; background: linear-gradient(135deg, #be123c, #881337); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(190, 18, 60, 0.45); }
     .sub-actions { display: flex; gap: 6px; justify-content: flex-start; }
     .sub-actions.right { justify-content: flex-end; }
     .modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.85); }
@@ -49,7 +63,7 @@
     .save-guide { padding: 10px 12px; border-radius: 12px; background: rgba(229, 193, 88, 0.14); border: 1px solid rgba(229, 193, 88, 0.45); font-size: 12px; line-height: 1.55; color: #fef3c7; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; text-align: center; }
-    .toast { position: fixed; left: 50%; bottom: 168px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
+    .toast { position: fixed; left: 50%; bottom: 164px; transform: translateX(-50%); z-index: 80; padding: 7px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 200ms ease; white-space: nowrap; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -57,10 +71,10 @@
   <div class="app">
     <header class="topbar">
       <span>二十歳を祝う会 記念フォト</span>
-      <span id="frameNameLabel">和風</span>
+      <span id="frameNameLabel">ノーマル</span>
     </header>
     <main class="stage-wrap">
-      <section class="stage" aria-label="フォトフレームプレビュー">
+      <section id="stage" class="stage" aria-label="フォトフレームプレビュー">
         <video id="video" class="mirrored" autoplay playsinline muted></video>
         <div id="demoBg" class="demo-bg">カメラ未起動プレビュー<br />（HTTPSのスマホブラウザでカメラが起動します）</div>
         <img id="frameOverlay" class="frame-overlay" alt="フォトフレーム" />
@@ -71,13 +85,15 @@
     </main>
     <footer class="controls">
       <div class="frame-tabs" role="tablist">
-        <button class="tab-btn active" data-id="wafu" data-label="和風" data-src="./frame_wafu.png" type="button">和風</button>
+        <button class="tab-btn active" data-id="normal" data-label="ノーマル" data-src="" type="button">ノーマル</button>
+        <button class="tab-btn" data-id="wafu" data-label="和風" data-src="./frame_wafu.png" type="button">和風</button>
         <button class="tab-btn" data-id="yofu" data-label="洋風" data-src="./frame_yofu.png" type="button">洋風</button>
         <button class="tab-btn" data-id="pop2" data-label="ポップ" data-src="./frame_pop2.png" type="button">ポップ</button>
         <button class="tab-btn" data-id="tatekanban" data-label="AR立て看板" data-src="./frame_tatekanban.png" type="button">AR立て看板</button>
       </div>
       <div class="toggle-row">
         <button id="mascotToggleBtn" class="btn" type="button">なかじぞうさん：OFF</button>
+        <button id="mascotResetBtn" class="btn" type="button">位置リセット</button>
       </div>
       <div class="action-row">
         <div class="sub-actions"><button id="timerBtn" class="btn" type="button">3秒タイマー</button></div>
@@ -98,24 +114,28 @@
   </div>
   <div id="toast" class="toast"></div>
   <script>
+    const DEFAULT_MASCOT = { x: 0.74, y: 0.76, w: 0.22 };
     const state = {
-      id: "wafu",
-      label: "和風",
-      src: "./frame_wafu.png",
+      id: "normal",
+      label: "ノーマル",
+      src: "",
       facingMode: "user",
       useTimer: false,
       showMascot: false,
       mascotReady: false,
+      mascot: { ...DEFAULT_MASCOT },
       capturedDataUrl: "",
       loadedFrameImg: null
     };
     const el = {
       frameNameLabel: document.getElementById("frameNameLabel"),
+      stage: document.getElementById("stage"),
       video: document.getElementById("video"),
       demoBg: document.getElementById("demoBg"),
       frameOverlay: document.getElementById("frameOverlay"),
       mascotRaw: document.getElementById("mascotRaw"),
       mascotToggleBtn: document.getElementById("mascotToggleBtn"),
+      mascotResetBtn: document.getElementById("mascotResetBtn"),
       countdown: document.getElementById("countdown"),
       flash: document.getElementById("flash"),
       timerBtn: document.getElementById("timerBtn"),
@@ -128,38 +148,80 @@
       toast: document.getElementById("toast")
     };
     let currentStream = null;
+    let dragInfo = null;
 
     function showToast(msg) {
       el.toast.textContent = msg;
       el.toast.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2200);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2000);
+    }
+
+    function applyMascotPos() {
+      el.mascotRaw.style.left = `${state.mascot.x * 100}%`;
+      el.mascotRaw.style.top = `${state.mascot.y * 100}%`;
+      el.mascotRaw.style.width = `${state.mascot.w * 100}%`;
     }
 
     function updateMascotUI() {
       el.mascotToggleBtn.textContent = state.showMascot ? "なかじぞうさん：ON" : "なかじぞうさん：OFF";
       el.mascotToggleBtn.classList.toggle("mascot-on", state.showMascot);
       el.mascotRaw.classList.toggle("show", state.showMascot && state.mascotReady);
+      applyMascotPos();
     }
 
-    el.mascotRaw.addEventListener("load", () => {
-      state.mascotReady = true;
-      updateMascotUI();
-    });
+    el.mascotRaw.addEventListener("load", () => { state.mascotReady = true; updateMascotUI(); });
     el.mascotRaw.addEventListener("error", () => {
-      if (el.mascotRaw.src.includes("chara.png")) {
-        el.mascotRaw.src = "./両手を広げる.jpg";
-      } else {
-        state.mascotReady = false;
-        updateMascotUI();
-      }
+      if (el.mascotRaw.src.includes("chara.png")) el.mascotRaw.src = "./両手を広げる.jpg";
+      else { state.mascotReady = false; updateMascotUI(); }
     });
 
     el.mascotToggleBtn.addEventListener("click", () => {
       state.showMascot = !state.showMascot;
       updateMascotUI();
-      showToast(state.showMascot ? "なかじぞうさんが登場しました！" : "なかじぞうさんを非表示にしました");
+      showToast(state.showMascot ? "ドラッグで好きな位置に動かせます" : "なかじぞうさんを非表示にしました");
     });
+
+    el.mascotResetBtn.addEventListener("click", () => {
+      state.mascot = { ...DEFAULT_MASCOT };
+      applyMascotPos();
+      showToast("なかじぞうさんの位置をリセットしました");
+    });
+
+    el.mascotRaw.addEventListener("pointerdown", (e) => {
+      if (!state.showMascot || !state.mascotReady) return;
+      const rect = el.stage.getBoundingClientRect();
+      const mRect = el.mascotRaw.getBoundingClientRect();
+      dragInfo = {
+        pointerId: e.pointerId,
+        offsetX: e.clientX - mRect.left,
+        offsetY: e.clientY - mRect.top,
+        stageRect: rect,
+        mW: mRect.width,
+        mH: mRect.height
+      };
+      el.mascotRaw.setPointerCapture(e.pointerId);
+      el.mascotRaw.classList.add("dragging");
+      e.preventDefault();
+    });
+
+    el.mascotRaw.addEventListener("pointermove", (e) => {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+      const { stageRect, offsetX, offsetY, mW, mH } = dragInfo;
+      const nx = Math.min(Math.max(e.clientX - stageRect.left - offsetX, 0), Math.max(stageRect.width - mW, 0));
+      const ny = Math.min(Math.max(e.clientY - stageRect.top - offsetY, 0), Math.max(stageRect.height - mH, 0));
+      state.mascot.x = nx / stageRect.width;
+      state.mascot.y = ny / stageRect.height;
+      applyMascotPos();
+    });
+
+    const endDrag = (e) => {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+      dragInfo = null;
+      el.mascotRaw.classList.remove("dragging");
+    };
+    el.mascotRaw.addEventListener("pointerup", endDrag);
+    el.mascotRaw.addEventListener("pointercancel", endDrag);
 
     function loadFrame(id, label, src) {
       state.id = id;
@@ -168,6 +230,7 @@
       state.loadedFrameImg = null;
       el.frameNameLabel.textContent = label;
       el.frameOverlay.style.display = "none";
+      if (!src) return;
       const img = new Image();
       img.onload = () => {
         if (state.id !== id) return;
@@ -202,8 +265,7 @@
     function capturePhoto() {
       const W = 720, H = 1280;
       const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
+      canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext("2d");
 
       if (currentStream && el.video.readyState >= 2) {
@@ -218,19 +280,16 @@
         ctx.restore();
       } else {
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#222630");
-        grad.addColorStop(1, "#090b10");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        grad.addColorStop(0, "#222630"); grad.addColorStop(1, "#090b10");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
       }
 
       if (state.loadedFrameImg) ctx.drawImage(state.loadedFrameImg, 0, 0, W, H);
 
-      // なかじぞうさん出没ボタンONのときだけ、元画像をそのまま描画
       if (state.showMascot && state.mascotReady && el.mascotRaw.naturalWidth) {
-        const mw = 152;
+        const mw = W * state.mascot.w;
         const mh = (el.mascotRaw.naturalHeight / el.mascotRaw.naturalWidth) * mw;
-        ctx.drawImage(el.mascotRaw, W - mw - 24, H - mh - 30, mw, mh);
+        ctx.drawImage(el.mascotRaw, W * state.mascot.x, H * state.mascot.y, mw, mh);
       }
 
       el.flash.classList.add("active");
@@ -289,6 +348,7 @@
     el.shareSaveBtn.addEventListener("click", saveOrSharePhoto);
     el.retakeBtn.addEventListener("click", () => el.resultModal.classList.remove("show"));
 
+    applyMascotPos();
     loadFrame(state.id, state.label, state.src);
     startCamera();
   </script>
